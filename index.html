@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala de engenharia e manutenção elétrica · proposta · PCM.Carmack (demo)</title>
+  <meta name="claude:search" content="Demo 3D interativa de uma sala de engenharia e manutenção elétrica: bancadas técnicas com equipamentos de eletrônica e automação, portão de máquinas e uma rampa de manutenção para empilhadeira elétrica. Gire a sala, abra o portão, suba a máquina na rampa, clique nos equipamentos para ver a ficha e busque por nome. Tema escuro, proposta visual fictícia. Também chamada de planta 3D de oficina.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="estilo.css?v=21">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <div class="selo-pc">PC1</div>
+      <div>
+        <div class="sup">PCM.Carmack · Engenharia · demo</div>
+        <h1>Sala de engenharia e manutenção elétrica</h1>
+        <div class="meta" id="meta"></div>
+      </div>
+    </div>
+
+    <div class="busca">
+      <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="busca" type="search" placeholder="Buscar equipamento (osciloscópio, CLP, rampa…)" autocomplete="off" spellcheck="false" aria-controls="resultados">
+      <button type="button" id="limpar" class="limpar" aria-label="Limpar busca" hidden>×</button>
+      <ul id="resultados" class="resultados" hidden></ul>
+    </div>
+  </header>
+
+  <div class="aviso" id="aviso"></div>
+
+  <main>
+    <section class="vista v3d" id="v3d" aria-label="Modelo 3D da sala">
+      <div id="cena"></div>
+      <div class="carregando" id="carregando">Carregando o modelo 3D…</div>
+      <div class="erro3d" id="erro3d" hidden></div>
+
+      <div class="acoes" id="acoes">
+        <button type="button" class="btn" id="btnPortao" aria-pressed="false"><span>Abrir portão</span></button>
+        <button type="button" class="btn" id="btnPorta" aria-pressed="false"><span>Abrir porta</span></button>
+        <button type="button" class="btn" id="btnMaquina" aria-pressed="false"><span>Subir máquina</span></button>
+        <button type="button" class="btn" id="btnAlterna"><span>Máquina: empilhadeira</span></button>
+        <button type="button" class="btn" id="btnCotas" aria-pressed="false"><span>Mostrar cotas</span></button>
+      </div>
+
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" data-zoom="0.8" aria-label="Aproximar">+</button>
+        <button type="button" data-zoom="1.25" aria-label="Afastar">−</button>
+        <button type="button" data-zoom="reset" aria-label="Voltar à vista geral">↺</button>
+      </div>
+
+      <div class="dica">Arraste para girar · role para aproximar · clique numa bancada, equipamento, rampa ou no ar-condicionado</div>
+
+      <nav class="abas" id="abas" aria-label="Vistas">
+        <button type="button" data-preset="geral" class="ativa">Geral</button>
+        <button type="button" data-preset="bancadasA">Bancadas eletrônica</button>
+        <button type="button" data-preset="bancadasB">Bancadas livres</button>
+        <button type="button" data-preset="rampa">Rampa</button>
+        <button type="button" data-preset="portao">Portão</button>
+        <button type="button" data-preset="planta">Planta</button>
+      </nav>
+    </section>
+
+    <aside id="painel" aria-live="polite"></aside>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <!-- Dados gerados por tools/gerar_json.py (cópia do demo_sala_engenharia.json) -->
+  <script src="demo_sala_engenharia.js?v=21"></script>
+  <script src="app.js?v=21"></script>
+  <script src="util.js?v=21"></script>
+  <script src="sala.js?v=21"></script>
+  <script src="bancadas.js?v=21"></script>
+  <script src="rampa.js?v=21"></script>
+  <script src="cena3d.js?v=21"></script>
+</body>
+</html>

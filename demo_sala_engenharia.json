@@ -1,0 +1,1691 @@
+{
+ "meta": {
+  "id": "demo_sala_engenharia",
+  "titulo": "Sala de engenharia e manutenção elétrica · proposta",
+  "proposta_ficticia": true,
+  "data": "2026-12-17",
+  "unidade": "metros",
+  "observacao_seguranca": "Proposta visual fictícia. Rampa, guarda-corpo, capacidade, inclinação e medidas das máquinas são valores assumidos e precisam ser validados pela engenharia e pela segurança do trabalho (NR-11 e NR-12) antes de construir.",
+  "eixos": "x = leste, z = sul, y = altura; origem no canto noroeste, por dentro",
+  "referencias_bancada": "bancada técnica modular: colunas perfuradas, tampo branco, prateleiras, gavetinhas pretas, painel perfurado com monitor, régua de tomadas, gaveteiro com chave, suporte de teclado e CPU no chão (sem marca)",
+  "alternativas_manutencao": [
+   {
+    "nome": "Rampa (proposta)",
+    "sala": "12,5 × 8 m",
+    "acesso_inferior": "limitado",
+    "obs": "obra simples; ocupa 9,3 m de comprimento"
+   },
+   {
+    "nome": "Fosso de inspeção",
+    "sala": "10 × 8 m serve",
+    "acesso_inferior": "ótimo",
+    "obs": "escavação na laje, drenagem, ventilação; avaliar NR-33"
+   },
+   {
+    "nome": "Elevador (tesoura ou 4 colunas, 5 t)",
+    "sala": "10 × 8 m serve",
+    "acesso_inferior": "total",
+    "obs": "custo maior, ancoragem, laudo NR-12"
+   }
+  ]
+ },
+ "sala": {
+  "largura_x": 12.5,
+  "profundidade_z": 8.0,
+  "pe_direito": 4.0,
+  "espessura_parede": 0.2,
+  "area_m2": 100.0,
+  "paredes": [
+   {
+    "id": "norte",
+    "comprimento": 12.5,
+    "obs": "Bancadas do lado A (eletrônica) e testador de bateria"
+   },
+   {
+    "id": "sul",
+    "comprimento": 12.5,
+    "obs": "Bancadas do lado B (livres) e porta de pessoas"
+   },
+   {
+    "id": "oeste",
+    "comprimento": 8.0,
+    "obs": "Portão de máquinas"
+   },
+   {
+    "id": "leste",
+    "comprimento": 8.0,
+    "obs": "Quadro elétrico e evaporadoras do ar-condicionado"
+   }
+  ],
+  "piso": "epóxi cinza com faixas amarelas de circulação",
+  "forro": "forro branco com 12 luminárias LED",
+  "corredor_livre_min": 1.2,
+  "portao": {
+   "id": "PORTAO",
+   "nome": "Portão de máquinas seccional",
+   "parede": "oeste",
+   "centro": 4.0,
+   "largura": 2.5,
+   "altura": 3.0,
+   "tipo": "seccional",
+   "paineis": 5,
+   "folga_lateral_min": 0.5,
+   "funcao": "Entrada das empilhadeiras na sala. Abre subindo e recolhendo sob o forro; alinhado com a rampa.",
+   "medidas": [
+    [
+     "Largura × altura",
+     "2,50 m × 3,00 m"
+    ],
+    [
+     "Tipo",
+     "seccional, 5 painéis com visor"
+    ],
+    [
+     "Parede",
+     "oeste, centrado na rampa"
+    ],
+    [
+     "Folga sobre a maior máquina",
+     "0,615 m de cada lado (1,27 m de largura)"
+    ]
+   ],
+   "nota": "Largura mínima: máquina mais larga + 0,50 m de folga em cada lado (valor a confirmar).",
+   "busca": "portao portao seccional entrada maquinas enrolar abrir fechar"
+  },
+  "porta_pessoas": {
+   "id": "PORTA",
+   "nome": "Porta de pessoas",
+   "parede": "sul",
+   "x0": 9.0,
+   "largura": 0.9,
+   "altura": 2.1,
+   "funcao": "Entrada e saída de pessoas, separada do portão; abre para fora (rota de fuga).",
+   "medidas": [
+    [
+     "Largura × altura",
+     "0,90 m × 2,10 m"
+    ],
+    [
+     "Abertura",
+     "para fora, 100°"
+    ],
+    [
+     "Parede",
+     "sul"
+    ]
+   ],
+   "busca": "porta pessoas entrada saida fuga abrir fechar"
+  },
+  "ar_condicionado": [
+   {
+    "id": "AR-1",
+    "nome": "Ar-condicionado split · evaporadora 1",
+    "tipo": "evaporadora",
+    "parede": "leste",
+    "z0": 1.7,
+    "z1": 2.7,
+    "y0": 2.5,
+    "dim": {
+     "l": 1.0,
+     "p": 0.25,
+     "a": 0.32
+    },
+    "funcao": "Resfria o lado norte da sala; sopra para o interior. Liga na condensadora CD-1, fora da parede leste.",
+    "medidas": [
+     [
+      "Medidas (C × P × A)",
+      "1,00 × 0,25 × 0,32 m"
+     ],
+     [
+      "Altura de instalação",
+      "2,50 m"
+     ],
+     [
+      "Capacidade",
+      "24.000 BTU/h (valor assumido)"
+     ]
+    ],
+    "busca": "ar condicionado ar-condicionado split evaporadora climatizacao refrigeracao"
+   },
+   {
+    "id": "AR-2",
+    "nome": "Ar-condicionado split · evaporadora 2",
+    "tipo": "evaporadora",
+    "parede": "leste",
+    "z0": 5.3,
+    "z1": 6.3,
+    "y0": 2.5,
+    "dim": {
+     "l": 1.0,
+     "p": 0.25,
+     "a": 0.32
+    },
+    "funcao": "Resfria o lado sul da sala. Liga na condensadora CD-2, fora da parede leste.",
+    "medidas": [
+     [
+      "Medidas (C × P × A)",
+      "1,00 × 0,25 × 0,32 m"
+     ],
+     [
+      "Altura de instalação",
+      "2,50 m"
+     ],
+     [
+      "Capacidade",
+      "24.000 BTU/h (valor assumido)"
+     ]
+    ],
+    "busca": "ar condicionado ar-condicionado split evaporadora climatizacao refrigeracao"
+   },
+   {
+    "id": "CD-1",
+    "nome": "Condensadora 1 (fora da sala)",
+    "tipo": "condensadora",
+    "parede": "leste",
+    "z0": 1.7,
+    "z1": 2.7,
+    "y0": 0.5,
+    "dim": {
+     "l": 0.35,
+     "p": 1.0,
+     "a": 0.7
+    },
+    "funcao": "Unidade externa do split AR-1; fica do lado de fora da parede leste, em suporte.",
+    "medidas": [
+     [
+      "Medidas (P × C × A)",
+      "0,35 × 1,00 × 0,70 m"
+     ],
+     [
+      "Local",
+      "fora, parede leste, suporte a 0,50 m"
+     ]
+    ],
+    "busca": "condensadora unidade externa ar condicionado fora"
+   },
+   {
+    "id": "CD-2",
+    "nome": "Condensadora 2 (fora da sala)",
+    "tipo": "condensadora",
+    "parede": "leste",
+    "z0": 5.3,
+    "z1": 6.3,
+    "y0": 0.5,
+    "dim": {
+     "l": 0.35,
+     "p": 1.0,
+     "a": 0.7
+    },
+    "funcao": "Unidade externa do split AR-2; fica do lado de fora da parede leste, em suporte.",
+    "medidas": [
+     [
+      "Medidas (P × C × A)",
+      "0,35 × 1,00 × 0,70 m"
+     ],
+     [
+      "Local",
+      "fora, parede leste, suporte a 0,50 m"
+     ]
+    ],
+    "busca": "condensadora unidade externa ar condicionado fora"
+   }
+  ],
+  "quadro_eletrico": {
+   "id": "QDE",
+   "nome": "Quadro elétrico (QDE)",
+   "parede": "leste",
+   "z0": 0.3,
+   "z1": 1.2,
+   "y0": 1.0,
+   "y1": 2.2,
+   "profundidade": 0.25,
+   "folga_frontal": 1.0,
+   "funcao": "Distribui a energia da sala (bancadas, ar-condicionado, iluminação e carregador). Precisa de 1,0 m livre à frente.",
+   "medidas": [
+    [
+     "Medidas (L × A × P)",
+     "0,90 m × 1,20 m × 0,25 m"
+    ],
+    [
+     "Altura de instalação",
+     "1,00 a 2,20 m"
+    ],
+    [
+     "Área livre à frente",
+     "1,00 m (NR-10, a confirmar)"
+    ]
+   ],
+   "busca": "quadro eletrico quadro elétrico qde disjuntores energia distribuicao nr10"
+  },
+  "extintores": [
+   {
+    "id": "EXT-1",
+    "nome": "Extintor ABC · parede oeste",
+    "x": 0.15,
+    "z": 6.6,
+    "y0": 1.0,
+    "parede": "oeste",
+    "funcao": "Combate princípio de incêndio em equipamentos elétricos e sólidos; perto do portão.",
+    "medidas": [
+     [
+      "Tipo",
+      "pó químico ABC 4 kg (valor assumido)"
+     ],
+     [
+      "Altura da alça",
+      "1,20 m"
+     ]
+    ],
+    "busca": "extintor incendio fogo abc po quimico"
+   },
+   {
+    "id": "EXT-2",
+    "nome": "Extintor ABC · parede sul",
+    "x": 10.8,
+    "z": 7.85,
+    "y0": 1.0,
+    "parede": "sul",
+    "funcao": "Combate princípio de incêndio; perto da porta de pessoas.",
+    "medidas": [
+     [
+      "Tipo",
+      "pó químico ABC 4 kg (valor assumido)"
+     ],
+     [
+      "Altura da alça",
+      "1,20 m"
+     ]
+    ],
+    "busca": "extintor incendio fogo abc po quimico"
+   }
+  ],
+  "placas": [
+   {
+    "id": "PL-SAIDA",
+    "nome": "Placa SAÍDA",
+    "texto": "SAÍDA",
+    "x": 9.45,
+    "z": 7.88,
+    "y": 2.45,
+    "parede": "sul",
+    "cor": "verde",
+    "funcao": "Indica a rota de fuga pela porta de pessoas.",
+    "medidas": [
+     [
+      "Medidas",
+      "0,30 × 0,15 m"
+     ]
+    ],
+    "busca": "placa saida sinalizacao fuga"
+   },
+   {
+    "id": "PL-ELET",
+    "nome": "Placa RISCO ELÉTRICO",
+    "texto": "RISCO ELÉTRICO",
+    "x": 12.38,
+    "z": 0.75,
+    "y": 2.45,
+    "parede": "leste",
+    "cor": "amarelo",
+    "funcao": "Avisa o risco no quadro elétrico (NR-10).",
+    "medidas": [
+     [
+      "Medidas",
+      "0,30 × 0,30 m"
+     ]
+    ],
+    "busca": "placa risco eletrico choque sinalizacao nr10"
+   },
+   {
+    "id": "PL-EMP",
+    "nome": "Placa CUIDADO · EMPILHADEIRA",
+    "texto": "CUIDADO EMPILHADEIRA",
+    "x": 0.15,
+    "z": 2.2,
+    "y": 2.2,
+    "parede": "oeste",
+    "cor": "amarelo",
+    "funcao": "Avisa quem está perto do portão que máquinas entram por ali.",
+    "medidas": [
+     [
+      "Medidas",
+      "0,40 × 0,30 m"
+     ]
+    ],
+    "busca": "placa cuidado empilhadeira maquinas sinalizacao portao"
+   },
+   {
+    "id": "PL-EPI",
+    "nome": "Placa EPI OBRIGATÓRIO",
+    "texto": "EPI OBRIGATÓRIO",
+    "x": 10.4,
+    "z": 0.12,
+    "y": 1.7,
+    "parede": "norte",
+    "cor": "azul",
+    "funcao": "Lembra óculos, luvas e calçado de segurança na área da rampa e bancadas.",
+    "medidas": [
+     [
+      "Medidas",
+      "0,40 × 0,30 m"
+     ]
+    ],
+    "busca": "placa epi obrigatorio equipamento protecao sinalizacao"
+   },
+   {
+    "id": "PL-CAP",
+    "nome": "Placa de capacidade da rampa",
+    "texto": "CAPACIDADE 5.000 kg · INCLINAÇÃO 12%",
+    "x": 12.38,
+    "z": 4.0,
+    "y": 1.5,
+    "parede": "leste",
+    "cor": "amarelo",
+    "funcao": "Informa a carga máxima e a inclinação da rampa. Valores propostos, a validar.",
+    "medidas": [
+     [
+      "Medidas",
+      "0,80 × 0,50 m"
+     ],
+     [
+      "Capacidade",
+      "5.000 kg"
+     ]
+    ],
+    "nota": "Capacidade proposta; validar antes de construir (NR-11 e NR-12).",
+    "busca": "placa capacidade rampa carga maxima kg inclinacao"
+   }
+  ],
+  "luminarias": {
+   "id": "LUM",
+   "nome": "Luminárias LED (12)",
+   "quantidade": 12,
+   "colunas": 4,
+   "linhas": 3,
+   "dim": {
+    "l": 1.2,
+    "p": 0.3,
+    "a": 0.05
+   },
+   "altura_instalacao": 4.0,
+   "funcao": "Iluminação geral da sala: 12 luminárias lineares de LED no forro, 4 colunas por 3 linhas.",
+   "medidas": [
+    [
+     "Quantidade",
+     "12 (4 × 3)"
+    ],
+    [
+     "Medidas de cada (C × L)",
+     "1,20 × 0,30 m"
+    ],
+    [
+     "Iluminância-alvo",
+     "500 lux (valor assumido)"
+    ]
+   ],
+   "busca": "luminaria led iluminacao luz forro lampada"
+  },
+  "equipamentos_piso": [
+   {
+    "id": "TESTADOR",
+    "nome": "Testador / carregador de bateria de tração (opcional)",
+    "x0": 9.1,
+    "z0": 0.0,
+    "dim": {
+     "l": 1.2,
+     "p": 0.5,
+     "a": 1.0
+    },
+    "funcao": "Carrega e testa baterias de tração (24/48 V) das empilhadeiras: mede tensão, densidade e capacidade.",
+    "medidas": [
+     [
+      "Medidas (C × P × A)",
+      "1,20 × 0,50 × 1,00 m"
+     ],
+     [
+      "Posição",
+      "no piso, encostado na parede norte"
+     ]
+    ],
+    "nota": "Item opcional; modelo e potência a definir.",
+    "busca": "testador carregador bateria tracao carga empilhadeira"
+   }
+  ]
+ },
+ "bancadas": [
+  {
+   "id": "A1",
+   "lado": "A",
+   "nome": "Bancada A1 · eletrônica e testes",
+   "tipo": "tecnica",
+   "funcao": "Bancada técnica modular com equipamentos de eletrônica, testes e automação.",
+   "posicao_3d": {
+    "x0": 1.5,
+    "z0": 0.0,
+    "x1": 3.1,
+    "z1": 0.75,
+    "cx": 2.3,
+    "cz": 0.375,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "sul"
+   },
+   "estrutura": {
+    "prateleiras": true,
+    "painel_perfurado": true,
+    "gavetinhas": true,
+    "gaveteiro": true,
+    "teclado": true
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "A · eletrônica, testes e automação"
+    ],
+    [
+     "Parede",
+     "norte"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": [
+    {
+     "id": "A1-FONTE",
+     "nome": "Fonte de bancada 0–30 V / 0–5 A",
+     "tipo": "fonte",
+     "nivel": "prateleira1",
+     "x": -0.45,
+     "z": -0.185,
+     "dim": {
+      "l": 0.2,
+      "p": 0.28,
+      "a": 0.17
+     },
+     "funcao": "Alimenta a placa em teste com tensão e corrente reguláveis, com limite de corrente para não queimar o circuito.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,20 × 0,28 × 0,17 m"
+      ],
+      [
+       "Posição",
+       "prateleira 1"
+      ],
+      [
+       "Saída",
+       "0–30 V · 0–5 A (valor assumido)"
+      ]
+     ],
+     "busca": "fonte de bancada tensao corrente alimentacao regulavel 12 v display"
+    },
+    {
+     "id": "A1-OSC",
+     "nome": "Osciloscópio digital",
+     "tipo": "osciloscopio",
+     "nivel": "prateleira1",
+     "x": 0.25,
+     "z": -0.125,
+     "dim": {
+      "l": 0.32,
+      "p": 0.4,
+      "a": 0.2
+     },
+     "funcao": "Mostra a forma de onda dos sinais da placa e do comando (ruído, picos, frequência).",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,32 × 0,40 × 0,20 m"
+      ],
+      [
+       "Posição",
+       "prateleira 1"
+      ],
+      [
+       "Canais",
+       "2 (valor assumido)"
+      ]
+     ],
+     "busca": "osciloscopio osciloscopio sinal forma de onda tela medir frequencia"
+    },
+    {
+     "id": "A1-MANTA",
+     "nome": "Manta antiestática (ESD) azul",
+     "tipo": "manta_esd",
+     "nivel": "tampo",
+     "x": 0.22,
+     "z": 0.04,
+     "dim": {
+      "l": 0.6,
+      "p": 0.4,
+      "a": 0.004
+     },
+     "funcao": "Protege as placas contra descarga eletrostática; ligada ao aterramento pela pulseira antiestática.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,60 × 0,40 × 0,00 m"
+      ],
+      [
+       "Posição",
+       "sobre o tampo"
+      ]
+     ],
+     "busca": "manta antiestatica esd estatica eletrostatica azul pulseira aterramento",
+     "nota": "Ligar ao ponto de aterramento da bancada. Valor e norma de ESD a validar pela engenharia."
+    },
+    {
+     "id": "A1-MULT",
+     "nome": "Multímetro digital",
+     "tipo": "multimetro",
+     "nivel": "tampo",
+     "x": 0.3,
+     "z": 0.06,
+     "dim": {
+      "l": 0.09,
+      "p": 0.18,
+      "a": 0.04
+     },
+     "funcao": "Mede tensão, corrente, resistência e continuidade; acompanha as ponteiras vermelha e preta.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,09 × 0,18 × 0,04 m"
+      ],
+      [
+       "Posição",
+       "sobre o tampo"
+      ]
+     ],
+     "busca": "multimetro multimetro tester medir tensao resistencia continuidade ponteira",
+     "y": 0.004,
+     "sobre": "A1-MANTA"
+    },
+    {
+     "id": "A1-PC",
+     "nome": "Computador (monitor, teclado e CPU)",
+     "tipo": "computador",
+     "nivel": "painel",
+     "x": -0.15,
+     "z": 0.0,
+     "dim": {
+      "l": 0.52,
+      "p": 0.03,
+      "a": 0.3
+     },
+     "funcao": "Monitor no painel perfurado, teclado em suporte deslizante e CPU no chão: abre desenhos, manuais e o PCM.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,52 × 0,03 × 0,30 m"
+      ],
+      [
+       "Posição",
+       "fixado no painel perfurado"
+      ],
+      [
+       "CPU (L × P × A)",
+       "0,20 × 0,45 × 0,42 m, no piso"
+      ],
+      [
+       "Teclado",
+       "suporte deslizante sob o tampo"
+      ]
+     ],
+     "busca": "monitor teclado cpu computador pc mouse suporte deslizante windows"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "lado": "A",
+   "nome": "Bancada A2 · solda e retrabalho",
+   "tipo": "tecnica",
+   "funcao": "Bancada técnica modular com equipamentos de eletrônica, testes e automação.",
+   "posicao_3d": {
+    "x0": 3.1,
+    "z0": 0.0,
+    "x1": 4.7,
+    "z1": 0.75,
+    "cx": 3.9,
+    "cz": 0.375,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "sul"
+   },
+   "estrutura": {
+    "prateleiras": true,
+    "painel_perfurado": true,
+    "gavetinhas": true,
+    "gaveteiro": true,
+    "teclado": true
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "A · eletrônica, testes e automação"
+    ],
+    [
+     "Parede",
+     "norte"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": [
+    {
+     "id": "A2-FONTE",
+     "nome": "Fonte de bancada 0–30 V / 0–5 A",
+     "tipo": "fonte",
+     "nivel": "prateleira1",
+     "x": -0.45,
+     "z": -0.185,
+     "dim": {
+      "l": 0.2,
+      "p": 0.28,
+      "a": 0.17
+     },
+     "funcao": "Alimenta a placa em teste com tensão e corrente reguláveis, com limite de corrente para não queimar o circuito.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,20 × 0,28 × 0,17 m"
+      ],
+      [
+       "Posição",
+       "prateleira 1"
+      ],
+      [
+       "Saída",
+       "0–30 V · 0–5 A (valor assumido)"
+      ]
+     ],
+     "busca": "fonte de bancada tensao corrente alimentacao regulavel 12 v display"
+    },
+    {
+     "id": "A2-SOLDA",
+     "nome": "Estação de solda",
+     "tipo": "estacao_solda",
+     "nivel": "tampo",
+     "x": -0.45,
+     "z": 0.02,
+     "dim": {
+      "l": 0.3,
+      "p": 0.18,
+      "a": 0.15
+     },
+     "funcao": "Solda e retira componentes das placas; temperatura regulada, com suporte para o ferro.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,30 × 0,18 × 0,15 m"
+      ],
+      [
+       "Posição",
+       "sobre o tampo"
+      ],
+      [
+       "Temperatura",
+       "200–450 °C (valor assumido)"
+      ]
+     ],
+     "busca": "estacao de solda ferro soldar estanho retrabalho dessoldar temperatura"
+    },
+    {
+     "id": "A2-MANTA",
+     "nome": "Manta antiestática (ESD) azul",
+     "tipo": "manta_esd",
+     "nivel": "tampo",
+     "x": 0.22,
+     "z": 0.04,
+     "dim": {
+      "l": 0.6,
+      "p": 0.4,
+      "a": 0.004
+     },
+     "funcao": "Protege as placas contra descarga eletrostática; ligada ao aterramento pela pulseira antiestática.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,60 × 0,40 × 0,00 m"
+      ],
+      [
+       "Posição",
+       "sobre o tampo"
+      ]
+     ],
+     "busca": "manta antiestatica esd estatica eletrostatica azul pulseira aterramento",
+     "nota": "Ligar ao ponto de aterramento da bancada. Valor e norma de ESD a validar pela engenharia."
+    },
+    {
+     "id": "A2-MULT",
+     "nome": "Multímetro digital",
+     "tipo": "multimetro",
+     "nivel": "tampo",
+     "x": 0.3,
+     "z": 0.06,
+     "dim": {
+      "l": 0.09,
+      "p": 0.18,
+      "a": 0.04
+     },
+     "funcao": "Mede tensão, corrente, resistência e continuidade; acompanha as ponteiras vermelha e preta.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,09 × 0,18 × 0,04 m"
+      ],
+      [
+       "Posição",
+       "sobre o tampo"
+      ]
+     ],
+     "busca": "multimetro multimetro tester medir tensao resistencia continuidade ponteira",
+     "y": 0.004,
+     "sobre": "A2-MANTA"
+    },
+    {
+     "id": "A2-PC",
+     "nome": "Computador (monitor, teclado e CPU)",
+     "tipo": "computador",
+     "nivel": "painel",
+     "x": -0.15,
+     "z": 0.0,
+     "dim": {
+      "l": 0.52,
+      "p": 0.03,
+      "a": 0.3
+     },
+     "funcao": "Monitor no painel perfurado, teclado em suporte deslizante e CPU no chão: abre desenhos, manuais e o PCM.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,52 × 0,03 × 0,30 m"
+      ],
+      [
+       "Posição",
+       "fixado no painel perfurado"
+      ],
+      [
+       "CPU (L × P × A)",
+       "0,20 × 0,45 × 0,42 m, no piso"
+      ],
+      [
+       "Teclado",
+       "suporte deslizante sob o tampo"
+      ]
+     ],
+     "busca": "monitor teclado cpu computador pc mouse suporte deslizante windows"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "lado": "A",
+   "nome": "Bancada A3 · teste de placas",
+   "tipo": "tecnica",
+   "funcao": "Bancada técnica modular com equipamentos de eletrônica, testes e automação.",
+   "posicao_3d": {
+    "x0": 4.7,
+    "z0": 0.0,
+    "x1": 6.3,
+    "z1": 0.75,
+    "cx": 5.5,
+    "cz": 0.375,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "sul"
+   },
+   "estrutura": {
+    "prateleiras": true,
+    "painel_perfurado": true,
+    "gavetinhas": true,
+    "gaveteiro": true,
+    "teclado": true
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "A · eletrônica, testes e automação"
+    ],
+    [
+     "Parede",
+     "norte"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": [
+    {
+     "id": "A3-OSC",
+     "nome": "Osciloscópio digital",
+     "tipo": "osciloscopio",
+     "nivel": "prateleira1",
+     "x": -0.4,
+     "z": -0.125,
+     "dim": {
+      "l": 0.32,
+      "p": 0.4,
+      "a": 0.2
+     },
+     "funcao": "Mostra a forma de onda dos sinais da placa e do comando (ruído, picos, frequência).",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,32 × 0,40 × 0,20 m"
+      ],
+      [
+       "Posição",
+       "prateleira 1"
+      ],
+      [
+       "Canais",
+       "2 (valor assumido)"
+      ]
+     ],
+     "busca": "osciloscopio osciloscopio sinal forma de onda tela medir frequencia"
+    },
+    {
+     "id": "A3-FONTE",
+     "nome": "Fonte de bancada 0–30 V / 0–5 A",
+     "tipo": "fonte",
+     "nivel": "prateleira1",
+     "x": 0.3,
+     "z": -0.185,
+     "dim": {
+      "l": 0.2,
+      "p": 0.28,
+      "a": 0.17
+     },
+     "funcao": "Alimenta a placa em teste com tensão e corrente reguláveis, com limite de corrente para não queimar o circuito.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,20 × 0,28 × 0,17 m"
+      ],
+      [
+       "Posição",
+       "prateleira 1"
+      ],
+      [
+       "Saída",
+       "0–30 V · 0–5 A (valor assumido)"
+      ]
+     ],
+     "busca": "fonte de bancada tensao corrente alimentacao regulavel 12 v display"
+    },
+    {
+     "id": "A3-MANTA",
+     "nome": "Manta antiestática (ESD) azul",
+     "tipo": "manta_esd",
+     "nivel": "tampo",
+     "x": 0.22,
+     "z": 0.04,
+     "dim": {
+      "l": 0.6,
+      "p": 0.4,
+      "a": 0.004
+     },
+     "funcao": "Protege as placas contra descarga eletrostática; ligada ao aterramento pela pulseira antiestática.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,60 × 0,40 × 0,00 m"
+      ],
+      [
+       "Posição",
+       "sobre o tampo"
+      ]
+     ],
+     "busca": "manta antiestatica esd estatica eletrostatica azul pulseira aterramento",
+     "nota": "Ligar ao ponto de aterramento da bancada. Valor e norma de ESD a validar pela engenharia."
+    },
+    {
+     "id": "A3-MULT",
+     "nome": "Multímetro digital",
+     "tipo": "multimetro",
+     "nivel": "tampo",
+     "x": 0.3,
+     "z": 0.06,
+     "dim": {
+      "l": 0.09,
+      "p": 0.18,
+      "a": 0.04
+     },
+     "funcao": "Mede tensão, corrente, resistência e continuidade; acompanha as ponteiras vermelha e preta.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,09 × 0,18 × 0,04 m"
+      ],
+      [
+       "Posição",
+       "sobre o tampo"
+      ]
+     ],
+     "busca": "multimetro multimetro tester medir tensao resistencia continuidade ponteira",
+     "y": 0.004,
+     "sobre": "A3-MANTA"
+    },
+    {
+     "id": "A3-PC",
+     "nome": "Computador (monitor, teclado e CPU)",
+     "tipo": "computador",
+     "nivel": "painel",
+     "x": -0.15,
+     "z": 0.0,
+     "dim": {
+      "l": 0.52,
+      "p": 0.03,
+      "a": 0.3
+     },
+     "funcao": "Monitor no painel perfurado, teclado em suporte deslizante e CPU no chão: abre desenhos, manuais e o PCM.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,52 × 0,03 × 0,30 m"
+      ],
+      [
+       "Posição",
+       "fixado no painel perfurado"
+      ],
+      [
+       "CPU (L × P × A)",
+       "0,20 × 0,45 × 0,42 m, no piso"
+      ],
+      [
+       "Teclado",
+       "suporte deslizante sob o tampo"
+      ]
+     ],
+     "busca": "monitor teclado cpu computador pc mouse suporte deslizante windows"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "lado": "A",
+   "nome": "Bancada A4 · painel didático de automação",
+   "tipo": "painel_didatico",
+   "funcao": "Bancada técnica modular com equipamentos de eletrônica, testes e automação.",
+   "posicao_3d": {
+    "x0": 6.3,
+    "z0": 0.0,
+    "x1": 7.9,
+    "z1": 0.75,
+    "cx": 7.1,
+    "cz": 0.375,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "sul"
+   },
+   "estrutura": {
+    "prateleiras": false,
+    "painel_perfurado": false,
+    "gavetinhas": false,
+    "gaveteiro": true,
+    "teclado": false
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "A · eletrônica, testes e automação"
+    ],
+    [
+     "Parede",
+     "norte"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": [
+    {
+     "id": "A4-CLP",
+     "nome": "CLP (controlador lógico programável)",
+     "tipo": "clp",
+     "nivel": "placa",
+     "x": -0.38,
+     "z": -0.275,
+     "dim": {
+      "l": 0.34,
+      "p": 0.06,
+      "a": 0.14
+     },
+     "funcao": "Controlador do painel didático: o aluno programa a lógica e vê as entradas e saídas acenderem.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,34 × 0,06 × 0,14 m"
+      ],
+      [
+       "Posição",
+       "fixado na placa didática"
+      ]
+     ],
+     "busca": "clp plc controlador logico programavel automacao entradas saidas ladder",
+     "y": 0.55
+    },
+    {
+     "id": "A4-CONT",
+     "nome": "Contatoras K1, K2 e K3",
+     "tipo": "contatoras",
+     "nivel": "placa",
+     "x": 0.05,
+     "z": -0.275,
+     "dim": {
+      "l": 0.3,
+      "p": 0.06,
+      "a": 0.1
+     },
+     "funcao": "Chaves de potência comandadas pelo CLP; ensinam partida direta e reversão de motor.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,30 × 0,06 × 0,10 m"
+      ],
+      [
+       "Posição",
+       "fixado na placa didática"
+      ]
+     ],
+     "busca": "contatora contator contatoras comando motor partida rele k1 k2 k3",
+     "y": 0.55
+    },
+    {
+     "id": "A4-DISJ",
+     "nome": "Disjuntores e relé térmico",
+     "tipo": "disjuntores",
+     "nivel": "placa",
+     "x": -0.38,
+     "z": -0.275,
+     "dim": {
+      "l": 0.46,
+      "p": 0.06,
+      "a": 0.09
+     },
+     "funcao": "Protegem o circuito contra curto e sobrecarga antes das contatoras.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,46 × 0,06 × 0,09 m"
+      ],
+      [
+       "Posição",
+       "fixado na placa didática"
+      ]
+     ],
+     "busca": "disjuntor disjuntores rele termico protecao sobrecarga curto",
+     "y": 0.33
+    },
+    {
+     "id": "A4-BORN",
+     "nome": "Régua de bornes",
+     "tipo": "bornes",
+     "nivel": "placa",
+     "x": 0.0,
+     "z": -0.275,
+     "dim": {
+      "l": 1.2,
+      "p": 0.04,
+      "a": 0.05
+     },
+     "funcao": "Pontos de ligação de todos os sinais e cabos; facilita montar e trocar a fiação sem emendas.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "1,20 × 0,04 × 0,05 m"
+      ],
+      [
+       "Posição",
+       "fixado na placa didática"
+      ]
+     ],
+     "busca": "borne bornes regua terminal ligacao fiacao cabo",
+     "y": 0.1
+    },
+    {
+     "id": "A4-BOT",
+     "nome": "Botoeiras e sinaleiros",
+     "tipo": "botoeiras",
+     "nivel": "placa",
+     "x": 0.5,
+     "z": -0.275,
+     "dim": {
+      "l": 0.34,
+      "p": 0.05,
+      "a": 0.13
+     },
+     "funcao": "Botões liga/desliga/emergência e lâmpadas piloto que simulam o comando de uma máquina.",
+     "medidas": [
+      [
+       "Medidas (L × P × A)",
+       "0,34 × 0,05 × 0,13 m"
+      ],
+      [
+       "Posição",
+       "fixado na placa didática"
+      ]
+     ],
+     "busca": "botoeira botao liga desliga emergencia sinaleiro lampada piloto",
+     "y": 0.62
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "lado": "B",
+   "nome": "Bancada B1 · livre",
+   "tipo": "tecnica",
+   "funcao": "Bancada técnica modular igual à do lado A, vazia e livre para trabalho.",
+   "posicao_3d": {
+    "x0": 1.5,
+    "z0": 7.25,
+    "x1": 3.1,
+    "z1": 8.0,
+    "cx": 2.3,
+    "cz": 7.625,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "norte"
+   },
+   "estrutura": {
+    "prateleiras": true,
+    "painel_perfurado": true,
+    "gavetinhas": true,
+    "gaveteiro": true,
+    "teclado": true
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "B · livre para trabalho"
+    ],
+    [
+     "Parede",
+     "sul"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": []
+  },
+  {
+   "id": "B2",
+   "lado": "B",
+   "nome": "Bancada B2 · livre",
+   "tipo": "tecnica",
+   "funcao": "Bancada técnica modular igual à do lado A, vazia e livre para trabalho.",
+   "posicao_3d": {
+    "x0": 3.1,
+    "z0": 7.25,
+    "x1": 4.7,
+    "z1": 8.0,
+    "cx": 3.9,
+    "cz": 7.625,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "norte"
+   },
+   "estrutura": {
+    "prateleiras": true,
+    "painel_perfurado": true,
+    "gavetinhas": true,
+    "gaveteiro": true,
+    "teclado": true
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "B · livre para trabalho"
+    ],
+    [
+     "Parede",
+     "sul"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": []
+  },
+  {
+   "id": "B3",
+   "lado": "B",
+   "nome": "Bancada B3 · livre",
+   "tipo": "tecnica",
+   "funcao": "Bancada técnica modular igual à do lado A, vazia e livre para trabalho.",
+   "posicao_3d": {
+    "x0": 4.7,
+    "z0": 7.25,
+    "x1": 6.3,
+    "z1": 8.0,
+    "cx": 5.5,
+    "cz": 7.625,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "norte"
+   },
+   "estrutura": {
+    "prateleiras": true,
+    "painel_perfurado": true,
+    "gavetinhas": true,
+    "gaveteiro": true,
+    "teclado": true
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "B · livre para trabalho"
+    ],
+    [
+     "Parede",
+     "sul"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": []
+  },
+  {
+   "id": "B4",
+   "lado": "B",
+   "nome": "Bancada B4 · livre",
+   "tipo": "tecnica",
+   "funcao": "Bancada técnica modular igual à do lado A, vazia e livre para trabalho.",
+   "posicao_3d": {
+    "x0": 6.3,
+    "z0": 7.25,
+    "x1": 7.9,
+    "z1": 8.0,
+    "cx": 7.1,
+    "cz": 7.625,
+    "largura": 1.6,
+    "profundidade": 0.75,
+    "altura": 1.9,
+    "altura_tampo": 0.9,
+    "frente": "norte"
+   },
+   "estrutura": {
+    "prateleiras": true,
+    "painel_perfurado": true,
+    "gavetinhas": true,
+    "gaveteiro": true,
+    "teclado": true
+   },
+   "medidas": [
+    [
+     "Largura × profundidade × altura",
+     "1,60 × 0,75 × 1,90 m"
+    ],
+    [
+     "Altura do tampo",
+     "0,90 m"
+    ],
+    [
+     "Lado",
+     "B · livre para trabalho"
+    ],
+    [
+     "Parede",
+     "sul"
+    ]
+   ],
+   "busca": "bancada tampo gaveteiro gavetinhas painel perfurado prateleira regua de tomadas",
+   "equipamentos": []
+  }
+ ],
+ "rampa": {
+  "id": "RAMPA",
+  "nome": "Rampa e plataforma de manutenção",
+  "funcao": "Eleva a empilhadeira 0,50 m para o técnico trabalhar em volta e sob a máquina, em pé.",
+  "x0": 2.7,
+  "z0": 2.8,
+  "largura_externa": 2.4,
+  "largura_util": 2.2,
+  "altura": 0.5,
+  "comprimento_total": 4.9,
+  "trechos": [
+   {
+    "nome": "transição de entrada",
+    "x0": 2.7,
+    "x1": 3.3,
+    "h0": 0.0,
+    "h1": 0.03,
+    "inclinacao": 0.05
+   },
+   {
+    "nome": "trecho principal",
+    "x0": 3.3,
+    "x1": 7.0,
+    "h0": 0.03,
+    "h1": 0.47,
+    "inclinacao": 0.119
+   },
+   {
+    "nome": "transição de topo",
+    "x0": 7.0,
+    "x1": 7.6,
+    "h0": 0.47,
+    "h1": 0.5,
+    "inclinacao": 0.05
+   }
+  ],
+  "inclinacao_max_definida": 0.12,
+  "inclinacao_transicao_max": 0.05,
+  "plataforma": {
+   "x0": 7.6,
+   "comprimento": 3.7,
+   "largura": 2.4,
+   "altura": 0.5
+  },
+  "capacidade_kg": 5000,
+  "margem_sobre_maior_maquina": 1.5,
+  "piso": "chapa xadrez antiderrapante",
+  "faixas": "zebradas amarelo/preto nas laterais",
+  "guarda_corpo": {
+   "altura": 1.1,
+   "travessas_intermediarias": 1,
+   "rodape_altura": 0.2,
+   "lados": [
+    "norte",
+    "sul",
+    "fundo"
+   ],
+   "cor": "amarelo de segurança"
+  },
+  "batente": {
+   "altura": 0.15,
+   "x0": 9.8,
+   "profundidade": 0.15,
+   "z_centros": [
+    3.62,
+    4.38
+   ],
+   "largura": 0.35
+  },
+  "calcos": {
+   "quantidade": 2,
+   "altura": 0.1,
+   "comprimento": 0.25
+  },
+  "espaco_livre_lateral": 2.05,
+  "medidas": [
+   [
+    "Altura da plataforma",
+    "0,50 m"
+   ],
+   [
+    "Comprimento da rampa",
+    "4,90 m"
+   ],
+   [
+    "Inclinação principal",
+    "12% (6,8°)"
+   ],
+   [
+    "Transições",
+    "5% · 0,60 m em cada ponta"
+   ],
+   [
+    "Largura externa / útil",
+    "2,40 m / 2,20 m"
+   ],
+   [
+    "Plataforma",
+    "3,70 × 2,40 × 0,50 m"
+   ],
+   [
+    "Capacidade (placa)",
+    "5.000 kg"
+   ],
+   [
+    "Espaço livre em volta",
+    "≥ 2,05 m até as bancadas, 1,20 m atrás"
+   ]
+  ],
+  "nota": "Valores assumidos: rampa, inclinação, guarda-corpo e capacidade precisam ser validados pela engenharia e pela segurança do trabalho (NR-11 e NR-12) antes de construir.",
+  "busca": "rampa plataforma manutencao inclinacao transicao chapa xadrez antiderrapante zebrada",
+  "partes": [
+   {
+    "id": "GUARDA",
+    "nome": "Guarda-corpo com rodapé",
+    "funcao": "Impede a queda lateral da máquina e das pessoas; dois lados da rampa, os dois lados da plataforma e o fundo.",
+    "medidas": [
+     [
+      "Altura do topo",
+      "1,10 m"
+     ],
+     [
+      "Travessa intermediária",
+      "1, a 0,55 m"
+     ],
+     [
+      "Rodapé",
+      "0,20 m"
+     ],
+     [
+      "Cor",
+      "amarelo de segurança"
+     ]
+    ],
+    "nota": "Altura, vãos e carga de cálculo a validar (NR-12 / NBR 14718).",
+    "busca": "guarda corpo guarda-corpo grade corrimao rodape protecao lateral queda"
+   },
+   {
+    "id": "BATENTE",
+    "nome": "Batente de roda",
+    "funcao": "Trava a roda dianteira no fim da plataforma para a máquina não passar do ponto de parada.",
+    "medidas": [
+     [
+      "Altura",
+      "0,15 m"
+     ],
+     [
+      "Posição",
+      "x = 9,80 m (ajustar ao modelo)"
+     ],
+     [
+      "Quantidade",
+      "2, uma por roda"
+     ]
+    ],
+    "nota": "Posição depende do raio e do eixo da máquina real.",
+    "busca": "batente roda trava fim plataforma parada"
+   },
+   {
+    "id": "CALCOS",
+    "nome": "Calços de roda",
+    "funcao": "Travam as rodas traseiras com a máquina parada em cima da plataforma durante o serviço.",
+    "medidas": [
+     [
+      "Altura",
+      "0,10 m"
+     ],
+     [
+      "Comprimento",
+      "0,25 m"
+     ],
+     [
+      "Quantidade",
+      "2"
+     ]
+    ],
+    "busca": "calco calcos cunha roda traseira"
+   }
+  ]
+ },
+ "maquinas": [
+  {
+   "id": "MAQ-EMP",
+   "tipo": "contrabalancada",
+   "nome": "Empilhadeira elétrica contrabalançada 1,5 t",
+   "funcao": "Movimenta paletes e componentes pesados; sobe a rampa para manutenção da parte inferior.",
+   "comprimento_face": 2.1,
+   "comprimento_total": 3.15,
+   "largura": 1.1,
+   "altura": 2.1,
+   "peso_kg": 3300,
+   "vao_livre": 0.1,
+   "raio_giro": 1.95,
+   "entre_eixos": 1.2,
+   "eixo_traseiro": 0.45,
+   "eixo_dianteiro": 1.65,
+   "raio_roda_dianteira": 0.27,
+   "capacidade_nominal_kg": 1500,
+   "assumido": true,
+   "medidas": [
+    [
+     "Comprimento até a face dos garfos",
+     "2,10 m"
+    ],
+    [
+     "Comprimento com garfos",
+     "3,15 m"
+    ],
+    [
+     "Largura",
+     "1,10 m"
+    ],
+    [
+     "Altura (protetor do operador)",
+     "2,10 m"
+    ],
+    [
+     "Peso em serviço (com bateria)",
+     "3.300 kg"
+    ],
+    [
+     "Vão livre do chão",
+     "0,10 m"
+    ],
+    [
+     "Raio de giro externo",
+     "1,95 m"
+    ],
+    [
+     "Capacidade nominal",
+     "1.500 kg"
+    ]
+   ],
+   "nota": "Modelo genérico assumido, sem marca. Trocar pelos dados do equipamento real.",
+   "busca": "empilhadeira contrabalancada eletrica garfo maquina forklift"
+  },
+  {
+   "id": "MAQ-RET",
+   "tipo": "retratil",
+   "nome": "Empilhadeira retrátil elétrica 1,6 t",
+   "funcao": "Opera em corredores estreitos e em altura; tem rodas pequenas e pouco vão livre, por isso a rampa tem transições.",
+   "comprimento_face": 1.95,
+   "comprimento_total": 3.0,
+   "largura": 1.27,
+   "altura": 2.3,
+   "peso_kg": 3200,
+   "vao_livre": 0.06,
+   "raio_giro": 1.75,
+   "entre_eixos": 1.25,
+   "eixo_traseiro": 0.45,
+   "eixo_dianteiro": 1.7,
+   "raio_roda_dianteira": 0.1,
+   "capacidade_nominal_kg": 1600,
+   "assumido": true,
+   "medidas": [
+    [
+     "Comprimento até a face dos garfos",
+     "1,95 m"
+    ],
+    [
+     "Comprimento com garfos",
+     "3,00 m"
+    ],
+    [
+     "Largura",
+     "1,27 m"
+    ],
+    [
+     "Altura (mastro recolhido)",
+     "2,30 m"
+    ],
+    [
+     "Peso em serviço (com bateria)",
+     "3.200 kg"
+    ],
+    [
+     "Vão livre do chão",
+     "0,06 m"
+    ],
+    [
+     "Raio de giro externo",
+     "1,75 m"
+    ],
+    [
+     "Capacidade nominal",
+     "1.600 kg"
+    ]
+   ],
+   "nota": "Modelo genérico assumido, sem marca. O vão livre de 6 cm é o ponto crítico da rampa.",
+   "busca": "empilhadeira retratil eletrica reach truck garfo maquina corredor estreito"
+  }
+ ]
+}
