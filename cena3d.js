@@ -157,8 +157,8 @@
     const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
     const PRESETS = {
       geral: { pos: v3(-4.0, 12.0, 19.5), alvo: v3(X / 2, 0.8, Z / 2 - 0.3) },
-      bancadasA: { pos: v3(4.6, 4.7, 6.8), alvo: v3(4.6, 1.15, 0.2) },
-      bancadasB: { pos: v3(4.6, 4.7, 1.2), alvo: v3(4.6, 1.15, Z - 0.2) },
+      bancadasA: { pos: v3(5.2, 4.6, 8.0), alvo: v3(5.2, 0.8, 0.8), isolar: 'A' },
+      bancadasB: { pos: v3(5.2, 4.6, -0.2), alvo: v3(5.2, 0.8, Z - 0.8), isolar: 'B' },
       area: { pos: v3(2.0, 8.0, 12.6), alvo: v3(6.1, 0.2, 4.0) },
       portao: { pos: v3(-6.8, 1.9, 8.5), alvo: v3(0.1, 1.4, 4.0), portao: true },
       planta: { pos: v3(X / 2, 17.5, Z / 2 + 0.05), alvo: v3(X / 2, 0, Z / 2), cotas: true },
@@ -173,6 +173,26 @@
       voo = { p0: camera.position.clone(), a0: controls.target.clone(), p1: pos.clone(), a1: alvo.clone(), t: 0, dur: dur || 1.1 };
       acordar();
     }
+    // ---------- vista isolada: só as bancadas de um lado, sem paredes, forro, portão nem máquina ----------
+    let isolado = null, focoLado = null, soBancadas = true;
+    const rotIso = document.createElement('div');
+    rotIso.className = 'iso'; rotIso.hidden = true;
+    rotIso.innerHTML = '<span class="iso-t"></span><div class="seg" role="group" aria-label="Exibição"><button type="button" data-m="so">Só as bancadas</button><button type="button" data-m="tudo">Com a sala</button></div>';
+    rotIso.querySelectorAll('.seg button').forEach((bt) => bt.addEventListener('click', () => { soBancadas = bt.dataset.m === 'so'; isolar(focoLado); }));
+    box.parentElement.appendChild(rotIso);
+    function isolar(lado) {
+      focoLado = lado || null;
+      isolado = focoLado && soBancadas ? focoLado : null;
+      sala.grupo.children.forEach((c, i) => { if (!c.isLight && i !== 0) c.visible = !isolado; });   // o filho 0 é o piso
+      area.grupo.visible = !isolado;
+      D.bancadas.forEach((b) => { (U.reg[b.id] || []).forEach((o) => { o.visible = !isolado || b.lado === isolado; }); });
+      (U.reg.TESTADOR || []).forEach((o) => { o.visible = !isolado || isolado === 'A'; });
+      if (isolado) setCotas(false); else ajustarMaq();
+      rotIso.hidden = !focoLado;
+      rotIso.querySelector('.iso-t').textContent = focoLado === 'A' ? 'Bancadas de eletrônica, testes e automação (A1 a A4)' : focoLado === 'B' ? 'Bancadas livres para testes e montagem (B1 a B4)' : '';
+      rotIso.querySelectorAll('.seg button').forEach((bt) => bt.classList.toggle('on', (bt.dataset.m === 'so') === soBancadas));
+      renderer.shadowMap.needsUpdate = true; acordar();
+    }
     function preset(nome) {
       const p = PRESETS[nome] || PRESETS.geral;
       if (nome === 'planta') {   // de cima: a altura depende do formato da tela para a sala inteira (com as cotas) caber
@@ -185,6 +205,7 @@
         const k = Math.min(1.7, 1.25 / camera.aspect);
         pos = p.alvo.clone().add(p.pos.clone().sub(p.alvo).multiplyScalar(k));
       }
+      isolar(p.isolar);
       if (p.portao) setPortao(true);
       if (p.cotas) setCotas(true);
       voar(pos, p.alvo);
@@ -284,6 +305,7 @@
       voar(pos, c, 1.0);
     }
     function selecionar(id, foco) {
+      if (isolado && id && (U.reg[id] || []).every((o) => { for (let p = o; p; p = p.parent) if (!p.visible) return true; return false; })) isolar(null);
       selAtual = id || null;
       atualizarDestaques();
       if (id && foco) focar(id);
@@ -394,8 +416,8 @@
       });
       const og = sala.paredes.oeste.mat.opacity;
       sala.gate.mat.opacity = og; sala.gate.mat.transparent = true; sala.gate.mat.depthWrite = og > 0.98;
-      sala.lum.visible = sala.paredes.teto.mat.opacity > 0.5;
-      sala.luzes.forEach((l) => { l.visible = sala.lum.visible; });
+      sala.lum.visible = !isolado && sala.paredes.teto.mat.opacity > 0.5;
+      sala.luzes.forEach((l) => { l.visible = isolado ? true : sala.lum.visible; });
 
       // destaques pulsam
       destaques.forEach((d) => { d.mat.opacity = (d.tipo === 'sel' ? 0.2 : 0.24) + 0.1 * Math.sin(t * 4); });

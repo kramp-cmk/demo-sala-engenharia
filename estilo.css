@@ -223,3 +223,51 @@ h1 { font-weight: 700; font-size: 20px; letter-spacing: -.005em; }
 .tile b, .stats b { font-weight: 700; letter-spacing: -.01em; }
 .ref-toyota span { font-weight: 600; font-size: 10px; letter-spacing: .1em; }
 .aviso b, .aviso strong { font-weight: 700; }
+
+/* ---------- versão sóbria: documento técnico, sem brilho nem cantos exagerados ---------- */
+:root { --accent: #3f9d63; --accent-2: #8fb9a0; --accent-ink: #ffffff; --bg: #0b0e0d; --surface: #101413; --surface-2: #141917; --surface-3: #1a201d; --line: #222a26; --line-2: #313b36; --muted: #8a9890; }
+body { background: var(--bg); }
+.topo { background: var(--surface); box-shadow: none; padding: 10px 20px; }
+.logo-carmak { height: 28px; }
+.sup { color: var(--muted); font-weight: 600; letter-spacing: .12em; }
+h1 { font-size: 19px; font-weight: 600; }
+.faixa { height: 2px; background: var(--accent); opacity: 1; }
+.ref-toyota { background: none; border-radius: 6px; }
+.busca input { border-radius: 6px; background: var(--surface-2); }
+.busca input:focus { box-shadow: none; }
+.aviso { background: var(--surface-2); border-bottom: 1px solid var(--line); border-left: 3px solid var(--warn); padding: 6px 20px; font-size: 12px; color: var(--muted); }
+.aviso b { color: var(--warn); font-weight: 600; }
+#cena { background: #121816; }
+.btn { border-radius: 6px; background: rgba(16, 20, 19, .94); box-shadow: none; padding: 7px 13px; font-weight: 500; }
+.btn:hover { border-color: var(--accent-2); color: var(--ink); }
+.btn[aria-pressed="true"] { background: rgba(63, 157, 99, .16); border-color: var(--accent); color: var(--ink); }
+.zoom button { border-radius: 6px; background: rgba(16, 20, 19, .94); font-weight: 400; }
+.zoom button:hover { border-color: var(--accent-2); color: var(--ink); }
+.abas { border-radius: 8px; background: rgba(16, 20, 19, .96); box-shadow: none; padding: 3px; gap: 0; }
+.abas button { border-radius: 5px; padding: 8px 14px; font-weight: 500; color: var(--muted); position: relative; }
+.abas button:hover { background: none; color: var(--ink); }
+.abas button.ativa { background: var(--surface-3); color: #fff; font-weight: 600; }
+.abas button.ativa::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--accent); border-radius: 1px; }
+.dica { display: none; }
+.p-sec h3 { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--muted); }
+.p-sec h2, .ficha h2 { font-weight: 600; font-size: 18px; }
+.tile { border-radius: 6px; background: none; padding: 10px 12px; }
+.tile b { font-size: 21px; font-weight: 600; }
+.lista-btn { border-radius: 6px; border-left-width: 2px; background: none; padding: 8px 10px; }
+.lista-btn:hover { background: var(--surface-2); }
+.lista-btn b { font-weight: 500; }
+.cid { background: none; color: var(--soft); border: 1px solid var(--line-2); border-radius: 4px; font: 600 12px var(--mono); padding: 2px 6px; min-width: 38px; }
+.chip { background: none; border: 1px solid var(--zc); color: var(--zc); border-radius: 4px; font-weight: 600; font-size: 11px; padding: 1px 8px; }
+.nota { border-radius: 4px; background: none; border: 1px solid var(--line-2); border-left: 3px solid var(--warn); color: var(--soft); }
+.acoes-ficha button { border-radius: 6px; border-color: var(--line-2); color: var(--ink); font-weight: 500; }
+.acoes-ficha button:hover { background: var(--surface-3); color: #fff; }
+.tooltip { border-radius: 6px; box-shadow: none; }
+.voltar { color: var(--accent-2); font-weight: 500; }
+.iso { position: absolute; left: 14px; right: 70px; bottom: 62px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 7px 12px; background: rgba(16, 20, 19, .94); border: 1px solid var(--line-2); border-left: 3px solid var(--accent); border-radius: 6px; font-size: 12.5px; color: var(--soft); }
+.iso[hidden] { display: none; }
+.iso button { margin-left: auto; border: 1px solid var(--line-2); background: none; color: var(--ink); border-radius: 6px; padding: 4px 10px; font: 500 12px var(--sans); }
+.iso button:hover { background: var(--surface-3); }
+.iso .seg { margin-left: auto; display: flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+.iso .seg button { margin: 0; border: 0; border-radius: 0; padding: 5px 12px; color: var(--muted); }
+.iso .seg button + button { border-left: 1px solid var(--line-2); }
+.iso .seg button.on { background: var(--surface-3); color: #fff; font-weight: 600; }
