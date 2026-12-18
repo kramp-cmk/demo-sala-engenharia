@@ -11,7 +11,7 @@
   const fm = (v, c) => (c == null ? v.toFixed(2) : v.toFixed(c)).replace('.', ',');
 
   // ---------- fichas: um item por id ----------
-  const COR = { Bancada: '#4cbc6b', Equipamento: '#86aee0', 'Área': '#f2c14e', 'Máquina': '#ff9d4d', Sala: '#9aa6a0', 'Ar-condicionado': '#7fd1e0', 'Elétrica': '#ff7a6b', 'Segurança': '#ff7a6b', 'Sinalização': '#f2c14e', 'Iluminação': '#e6e0b0' };
+  const COR = { Bancada: '#4cbc6b', Equipamento: '#86aee0', Rampa: '#f2c14e', 'Máquina': '#ff9d4d', Sala: '#9aa6a0', 'Ar-condicionado': '#7fd1e0', 'Elétrica': '#ff7a6b', 'Segurança': '#ff7a6b', 'Sinalização': '#f2c14e', 'Iluminação': '#e6e0b0' };
   const ITENS = {};
   function add(o, grupo, extra) {
     ITENS[o.id] = Object.assign({
@@ -31,7 +31,8 @@
   S.placas.forEach((p) => add(p, 'Sinalização'));
   add(S.luminarias, 'Iluminação');
   S.equipamentos_piso.forEach((t) => add(t, 'Equipamento'));
-  add(D.area_maquina, 'Área');
+  add(D.rampa, 'Rampa');
+  D.rampa.partes.forEach((p) => { add(p, 'Rampa', { pai: D.rampa.id }); ITENS[D.rampa.id].filhos.push(p.id); });
   D.maquinas.forEach((m) => add(m, 'Máquina'));
   const ORDEM = Object.keys(ITENS);
 
@@ -48,7 +49,7 @@
     `Data ${meta.data.split('-').reverse().join('/')}`,
     'Proposta fictícia',
   ].map((t) => `<span>${esc(t)}</span>`).join('');
-  $('#aviso').innerHTML = `<b>Proposta visual.</b> <span>A área para máquina, a circulação e as medidas das máquinas precisam ser validadas pela engenharia e pela segurança do trabalho (NR-11 e NR-12). Medidas e modelos de máquina são assumidos.</span>`;
+  $('#aviso').innerHTML = `<b>Proposta visual.</b> <span>Rampa, guarda-corpo e capacidade precisam ser validados pela engenharia e pela segurança do trabalho (NR-11 e NR-12) antes de construir. Medidas e modelos de máquina são assumidos.</span>`;
 
   // ---------- painel ----------
   const painel = $('#painel');
@@ -60,9 +61,10 @@
     return `<button type="button" class="lista-btn${achado}" data-id="${esc(id)}" ${corVar(it.grupo)}>${tag}<span><b>${esc(it.nome)}</b><small>${esc(it.grupo)}</small></span></button>`;
   }
   function resumo() {
-    const AM = D.area_maquina, G = S.portao;
+    const R = D.rampa, G = S.portao;
     const A = D.bancadas.filter((b) => b.lado === 'A'), B = D.bancadas.filter((b) => b.lado === 'B');
     const maior = Math.max.apply(null, D.maquinas.map((m) => m.largura));
+    const alt = D.meta.alternativas_manutencao.map((a) => `<tr><td>${esc(a.nome)}</td><td>${esc(a.sala)}</td><td>${esc(a.acesso_inferior)}</td></tr>`).join('');
     const info = app.st.matches ? `<div class="busca-info"><span>${app.st.matches.size} ${app.st.matches.size === 1 ? 'item destacado' : 'itens destacados'} em amarelo no 3D para “${esc(app.st.q)}”</span><button type="button" id="limparBusca">Limpar</button></div>` : '';
     painel.innerHTML = `
       <div class="p-sec">
@@ -71,15 +73,19 @@
         <div class="tiles">
           <div class="tile"><b>${fm(S.largura_x)} × ${fm(S.profundidade_z)} m</b><span>sala, pé-direito ${fm(S.pe_direito)} m</span></div>
           <div class="tile"><b>${D.bancadas.length}</b><span>bancadas: ${A.length} eletrônica, ${B.length} livres</span></div>
-          <div class="tile"><b>${fm(AM.comprimento)} × ${fm(AM.largura)} m</b><span>marca no piso para uma empilhadeira</span></div>
+          <div class="tile"><b>+${fm(R.altura)} m</b><span>rampa de ${fm(R.comprimento_total)} m, 12%</span></div>
           <div class="tile"><b>${fm(G.largura)} × ${fm(G.altura)} m</b><span>portão para máquina de ${fm(maior)} m</span></div>
         </div>
       </div>
       <div class="p-sec"><h3>Lado A · eletrônica, testes e automação</h3>${A.map((b) => botaoLista(b.id)).join('')}${botaoLista('TESTADOR')}</div>
       <div class="p-sec"><h3>Lado B · bancadas livres</h3>${B.map((b) => botaoLista(b.id)).join('')}</div>
-      <div class="p-sec"><h3>Área livre no meio</h3>${botaoLista('AREA-MAQ')}</div>
+      <div class="p-sec"><h3>Rampa de manutenção</h3>${botaoLista('RAMPA')}${R.partes.map((p) => botaoLista(p.id)).join('')}</div>
       <div class="p-sec"><h3>Máquinas</h3>${D.maquinas.map((m) => botaoLista(m.id)).join('')}</div>
       <div class="p-sec"><h3>Sala</h3>${[G.id, S.porta_pessoas.id].concat(S.ar_condicionado.map((a) => a.id), [S.quadro_eletrico.id], S.extintores.map((e) => e.id), S.placas.map((p) => p.id), [S.luminarias.id]).map(botaoLista).join('')}</div>
+      <div class="p-sec"><h3>Rampa, fosso ou elevador</h3>
+        <table class="alt-tab"><tr><th>Alternativa</th><th>Sala</th><th>Acesso por baixo</th></tr>${alt}</table>
+        <p class="small mut">Fosso: avaliar NR-33 se for espaço confinado. Elevador: ancoragem e laudo NR-12. Em 10 × 8 m só cabem fosso ou elevador.</p>
+      </div>
       <div class="p-sec"><p class="small mut">${esc(meta.observacao_seguranca)}</p></div>`;
   }
   function ficha(id) {
@@ -92,7 +98,7 @@
     const acoes = ['<button type="button" data-acao="ver">Ver no 3D</button>'];
     if (id === 'PORTAO') acoes.push(`<button type="button" data-acao="portao">${st.portao ? 'Fechar' : 'Abrir'} portão</button>`);
     if (id === 'PORTA') acoes.push(`<button type="button" data-acao="porta">${st.porta ? 'Fechar' : 'Abrir'} porta</button>`);
-    if (id === 'AREA-MAQ' || id.startsWith('MAQ-')) acoes.push(`<button type="button" data-acao="subir">${st.sobe ? 'Retirar' : 'Trazer'} a máquina</button>`);
+    if (id === 'RAMPA' || id.startsWith('MAQ-')) acoes.push(`<button type="button" data-acao="subir">${st.sobe ? 'Descer' : 'Subir'} a máquina</button>`);
     if (id.startsWith('MAQ-') && st.maquina !== id) acoes.push('<button type="button" data-acao="alternar">Mostrar esta máquina</button>');
     painel.innerHTML = `
       <div class="p-sec p-head ficha" ${corVar(it.grupo)}>
@@ -169,7 +175,7 @@
     res.innerHTML = achados.length
       ? `<li class="r-cab">${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'} · destacados em amarelo no 3D</li>` +
         achados.slice(0, 40).map((id, i) => `<li><button type="button" data-id="${esc(id)}" data-i="${i}"><span class="cid" style="background:${COR[ITENS[id].grupo] || '#ccc'}">${esc(ITENS[id].id.length > 9 ? '•' : ITENS[id].id)}</span><span><b>${esc(ITENS[id].nome)}</b><br><small>${esc(ITENS[id].grupo)}${ITENS[id].pai ? ' · ' + esc(ITENS[ITENS[id].pai].nome) : ''}</small></span><span></span></button></li>`).join('')
-      : '<li class="r-cab">Nada encontrado. Tente “fonte”, “solda”, “CLP”, “área”, “extintor”…</li>';
+      : '<li class="r-cab">Nada encontrado. Tente “fonte”, “solda”, “CLP”, “rampa”, “extintor”…</li>';
     if (app.cena) app.cena.destacarBusca(app.st.matches);
     pintar();
   }
@@ -201,10 +207,10 @@
     const e = c.estado();
     rot(bPortao, e.portao ? 'Fechar portão' : 'Abrir portão', e.portao);
     rot(bPorta, e.porta ? 'Fechar porta' : 'Abrir porta', e.porta);
-    rot(bMaq, e.sobe ? 'Retirar máquina' : 'Trazer máquina', e.sobe);
+    rot(bMaq, e.sobe ? 'Descer máquina' : 'Subir máquina', e.sobe);
     rot(bAlt, 'Máquina: ' + (e.maquina === 'MAQ-RET' ? 'retrátil' : 'empilhadeira'));
     rot(bCotas, e.cotas ? 'Ocultar cotas' : 'Mostrar cotas', e.cotas);
-    if (app.st.sel && /^(PORTAO|PORTA|AREA-MAQ|MAQ-)/.test(app.st.sel)) pintar();
+    if (app.st.sel && /^(PORTAO|PORTA|RAMPA|MAQ-)/.test(app.st.sel)) pintar();
   };
   bPortao.addEventListener('click', () => app.cena && app.cena.portao());
   bPorta.addEventListener('click', () => app.cena && app.cena.porta());
@@ -225,7 +231,7 @@
   app.cenaPronta = function () {
     $('#carregando').hidden = true;
     app.estadoMudou();
-    // links de teste: #vista=area, #id=A1
+    // links de teste: #vista=rampa, #id=A1
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get('vista')) { marcarAba(h.get('vista')); app.cena.preset(h.get('vista')); }
     if (h.get('id')) app.selecionar(h.get('id'), !h.get('vista'));

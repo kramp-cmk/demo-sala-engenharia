@@ -1,5 +1,5 @@
 /* Cena 3D da demo da sala de engenharia: câmera, luz, piso, clique, busca, voo de câmera, portão, porta, máquina na
- * área da máquina, cotas e paredes que ficam translúcidas entre a câmera e o interior.
+ * rampa, cotas e paredes que ficam translúcidas entre a câmera e o interior.
  * Script clássico: carrega o Three.js 0.160 por import() de URL completa do jsDelivr (+esm), sem importmap.
  * Se o Three.js não carregar, a interface (painel, busca, lista) continua funcionando sem o 3D.
  */
@@ -27,7 +27,7 @@
   }
 
   function montar() {
-    const D = app.D, S = D.sala, AM = D.area_maquina;
+    const D = app.D, S = D.sala, R = D.rampa;
     const X = S.largura_x, Z = S.profundidade_z, H = S.pe_direito;
     const box = document.getElementById('cena');
     const U = window.SalaUtil.criar(THREE);
@@ -81,8 +81,8 @@
     // ---------- modelos ----------
     const sala = window.SalaModelo.criar(THREE, U, D);
     const banc = window.SalaBancadas.criar(THREE, U, D);
-    const area = window.SalaArea.criar(THREE, U, D);
-    scene.add(sala.grupo, banc.grupo, area.grupo);
+    const ramp = window.SalaRampa.criar(THREE, U, D);
+    scene.add(sala.grupo, banc.grupo, ramp.grupo);
     // as paredes e o forro não projetam sombra (a luz vem de fora)
     Object.values(sala.paredes).forEach((p) => p.meshes.forEach((m) => { m.castShadow = false; }));
 
@@ -115,32 +115,34 @@
     cota([0, yc, -0.9], [X, yc, -0.9], fmt(X));
     cota([-0.9, yc, 0], [-0.9, yc, Z], fmt(Z), [1, 0, 0]);
     cota([X + 1.5, yc, 0], [X + 1.5, yc, Z], fmt(Z), [1, 0, 0]);
-    const fa = AM.folga, xm1 = AM.x0 + AM.comprimento;
-    const seg = [[0, AM.x0, 'entrada'], [AM.x0, xm1, 'marca da máquina'], [xm1, X, 'folga']];
+    const seg = [[0, R.x0, 'manobra'], [R.x0, R.plataforma.x0, 'rampa'], [R.plataforma.x0, R.plataforma.x0 + R.plataforma.comprimento, 'plataforma'], [R.plataforma.x0 + R.plataforma.comprimento, X, 'folga']];
     seg.forEach(([a, b, n]) => cota([a, yc, Z + 0.9], [b, yc, Z + 0.9], fmt(b - a) + ' · ' + n));
     cota([-0.35, yc, g0.centro - g0.largura / 2], [-0.35, yc, g0.centro + g0.largura / 2], 'portão ' + fmt(g0.largura), [1, 0, 0]);
     cota([-0.35, 0, g0.centro + g0.largura / 2 + 0.01], [-0.35, g0.altura, g0.centro + g0.largura / 2 + 0.01], fmt(g0.altura), [1, 0, 0]);
     cota([X + 0.9, 0, -0.9], [X + 0.9, H, -0.9], 'pé-direito ' + fmt(H), [1, 0, 0]);
-    cota([AM.x0 + AM.comprimento / 2, yc + 0.02, AM.z0], [AM.x0 + AM.comprimento / 2, yc + 0.02, AM.z0 + AM.largura], fmt(AM.largura), [1, 0, 0]);
-    cota([AM.x0, yc + 0.02, AM.z0 + AM.largura + 0.25], [xm1, yc + 0.02, AM.z0 + AM.largura + 0.25], fmt(AM.comprimento), [0, 0, 1]);
-    const zA = D.bancadas.find((b) => b.lado === 'A').posicao_3d.z1, zB = D.bancadas.find((b) => b.lado === 'B').posicao_3d.z0;
-    cota([3.0, yc, zA], [3.0, yc, AM.z0 - fa], fmt(AM.z0 - fa - zA), [1, 0, 0]);
-    cota([3.0, yc, AM.z0 + AM.largura + fa], [3.0, yc, zB], fmt(zB - (AM.z0 + AM.largura + fa)), [1, 0, 0]);
+    cota([R.plataforma.x0 + 1.3, 0, R.z0 - 0.05], [R.plataforma.x0 + 1.3, R.altura, R.z0 - 0.05], 'plataforma +' + fmt(R.altura), [0, 0, 1]);
+    cota([R.x0 - 0.0, yc, R.z0 - 0.35], [R.plataforma.x0, R.altura + 0.04, R.z0 - 0.35], 'rampa ' + fmt(R.comprimento_total) + ' · 12% (6,8°)', [0, 0, 1]);
+    cota([3.0, yc, R.z0 - 2.05 + 0.0], [3.0, yc, R.z0], '2,05 m', [1, 0, 0]);
+    cota([3.0, yc, R.z0 + R.largura_externa], [3.0, yc, R.z0 + R.largura_externa + 2.05], '2,05 m', [1, 0, 0]);
+    cota([R.x0 + 2.0, R.altura + 1.3, R.z0], [R.x0 + 2.0, R.altura + 1.3, R.z0 + R.largura_externa], 'largura ' + fmt(R.largura_externa), [1, 0, 0]);
 
-    // ---------- máquina que entra pelo portão e estaciona na marca do piso ----------
+    // ---------- máquinas na rampa ----------
     const maqIds = D.maquinas.map((m) => m.id);
-    let maqIdx = 0, maqProg = 0, maqAlvo = 0;
-    const maq = () => area.maquinas[maqIds[maqIdx]];
-    function ajustarMaq() { maqIds.forEach((id, i) => { area.maquinas[id].grupo.visible = i === maqIdx && maqProg > 0; }); }
+    let maqIdx = 0, maqProg = 0, maqAlvo = 0, giroRodas = 0;
+    const maq = () => ramp.maquinas[maqIds[maqIdx]];
+    function ajustarMaq() {
+      maqIds.forEach((id, i) => { ramp.maquinas[id].grupo.visible = i === maqIdx; });
+      ramp.ajustarCalcos(maq());
+    }
     function posMaq(prog, dt) {
       const m = maq();
       const e = prog * prog * (3 - 2 * prog);
-      const rear = m.traseiraFora + (m.traseiraParada - m.traseiraFora) * e;
+      const rear = m.traseiraChao + (m.traseiraSubida - m.traseiraChao) * e;
       const antes = m.grupo.position.x;
-      area.colocar(m, rear);
+      ramp.colocar(m, rear);
       const d = m.grupo.position.x - antes;
       if (dt !== undefined) m.rodas.forEach((r) => { r.obj.rotation.z -= d / r.r; });
-      m.grupo.visible = prog > 0;
+      ramp.calcos.visible = prog > 0.999;
     }
     ajustarMaq();
     posMaq(0);
@@ -159,7 +161,7 @@
       geral: { pos: v3(-4.0, 12.0, 19.5), alvo: v3(X / 2, 0.8, Z / 2 - 0.3) },
       bancadasA: { pos: v3(4.6, 4.7, 6.8), alvo: v3(4.6, 1.15, 0.2) },
       bancadasB: { pos: v3(4.6, 4.7, 1.2), alvo: v3(4.6, 1.15, Z - 0.2) },
-      area: { pos: v3(2.0, 8.0, 12.6), alvo: v3(6.1, 0.2, 4.0) },
+      rampa: { pos: v3(1.0, 8.0, 13.2), alvo: v3(6.6, 0.4, 3.9), sobe: true },
       portao: { pos: v3(-6.8, 1.9, 8.5), alvo: v3(0.1, 1.4, 4.0), portao: true },
       planta: { pos: v3(X / 2, 17.5, Z / 2 + 0.05), alvo: v3(X / 2, 0, Z / 2), cotas: true },
     };
@@ -186,6 +188,7 @@
         pos = p.alvo.clone().add(p.pos.clone().sub(p.alvo).multiplyScalar(k));
       }
       if (p.portao) setPortao(true);
+      if (p.sobe) { setPortao(true); setTimeout(() => setMaquina(true), 900); }
       if (p.cotas) setCotas(true);
       voar(pos, p.alvo);
     }
@@ -297,7 +300,7 @@
     const ray = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
     const clicaveis = [].concat(sala.clicaveis(), (function () { const l = []; banc.grupo.traverse((o) => { if (o.isMesh && o.userData.id) l.push(o); }); return l; })(),
-      (function () { const l = []; area.grupo.traverse((o) => { if (o.isMesh && o.userData.id) l.push(o); }); return l; })());
+      (function () { const l = []; ramp.grupo.traverse((o) => { if (o.isMesh && o.userData.id) l.push(o); }); return l; })());
     const paredesMesh = [];
     Object.values(sala.paredes).forEach((p) => p.meshes.forEach((m) => paredesMesh.push(m)));
     const alvos = clicaveis.concat(paredesMesh);
@@ -363,13 +366,12 @@
       controls.update();
 
       // portão (2,2 s), porta (0,9 s) e máquina (velocidade constante com partida e parada suaves)
-      const mq = maq(), naPorta = maqProg > 0 && mq.grupo.position.x < 0.4;   // máquina cruzando o portão: ele fica aberto
-      const aP = portaoAberto || naPorta ? 1 : 0;
+      const aP = portaoAberto ? 1 : 0;
       if (portaoP !== aP) { portaoP = aP > portaoP ? Math.min(1, portaoP + dt / 2.2) : Math.max(0, portaoP - dt / 2.2); sala.gate.set(portaoP); }
       const aD = portaAberta ? 1 : 0;
       if (portaP !== aD) { portaP = aD > portaP ? Math.min(1, portaP + dt / 0.9) : Math.max(0, portaP - dt / 0.9); sala.porta.set(portaP); }
-      if (maqProg !== maqAlvo && !(maqAlvo > maqProg && maqProg === 0 && portaoP < 0.95)) {   // espera o portão abrir
-        const m = maq(), dist = m.traseiraParada - m.traseiraFora, v = 1.1; // m/s
+      if (maqProg !== maqAlvo) {
+        const m = maq(), dist = m.traseiraSubida - m.traseiraChao, v = 1.1; // m/s
         const passo = (dt * v) / dist * (maqAlvo > maqProg ? 1 : -1);
         maqProg = maqAlvo > maqProg ? Math.min(1, maqProg + passo) : Math.max(0, maqProg + passo);
         posMaq(maqProg, dt);
@@ -436,7 +438,7 @@
       estado: () => ({ portao: portaoAberto, porta: portaAberta, sobe: maqAlvo === 1, maquina: maqIds[maqIdx], cotas: cotas.visible }),
       avancar(seg) { for (let i = 0; i < seg / 0.05; i++) atualiza(0.05, i * 0.05); renderer.render(scene, camera); rotulos.render(scene, camera); },
       setAtivo(v) { ativo = !!v; if (ativo) { redimensionar(); acordar(); } },
-      _debug: { THREE, scene, camera, controls, U, sala, banc, area, renderer },
+      _debug: { THREE, scene, camera, controls, U, sala, banc, ramp, renderer },
     };
     app.cenaPronta();
   }

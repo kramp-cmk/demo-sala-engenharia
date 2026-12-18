@@ -38,6 +38,8 @@
     const B = D.bancadas.filter((b) => b.lado === 'A')[0].posicao_3d, Bx1 = D.bancadas.filter((b) => b.lado === 'A').slice(-1)[0].posicao_3d.x1;
     faixa(B.x0, B.profundidade + 0.9, Bx1, B.profundidade + 0.9 + 0.1);          // faixa de trabalho, lado A
     faixa(B.x0, Z - B.profundidade - 0.9 - 0.1, Bx1, Z - B.profundidade - 0.9);   // faixa de trabalho, lado B
+    const R = D.rampa, rz0 = R.z0 - 0.3, rz1 = R.z0 + R.largura_externa + 0.3, rx0 = R.x0 - 0.3, rx1 = R.plataforma.x0 + R.plataforma.comprimento + 0.3;
+    faixa(rx0, rz0, rx1, rz0 + 0.1); faixa(rx0, rz1 - 0.1, rx1, rz1); faixa(rx1 - 0.1, rz0, rx1, rz1); // centro da rampa demarcado
     for (let k = 0; k < 3; k++) {                                                   // chevrons de entrada alinhados ao portão
       const cx = 0.55 + k * 0.45, zc = g_.centro;
       const ch = new THREE.Shape(); ch.moveTo(0, 0); ch.lineTo(0.28, 0.3); ch.lineTo(0.28, 0.5); ch.lineTo(0, 0.2); ch.lineTo(-0.28, 0.5); ch.lineTo(-0.28, 0.3); ch.closePath();
@@ -215,7 +217,7 @@
         c.fillStyle = bg; c.fillRect(0, 0, cw, ch);
         c.strokeStyle = fg; c.lineWidth = 8; c.strokeRect(10, 10, cw - 20, ch - 20);
         c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle';
-        const linhas = p.texto.split(' ');
+        const linhas = p.id === 'PL-CAP' ? ['CAPACIDADE MÁX.', '5.000 kg', 'INCLINAÇÃO 12%', 'PROPOSTA · VALIDAR'] : p.texto.split(' ');
         const tam = p.id === 'PL-SAIDA' ? 70 : p.id === 'PL-CAP' ? 56 : 68;
         linhas.forEach((ln, i) => {
           c.font = `800 ${p.id === 'PL-CAP' && i === 1 ? 92 : tam * (linhas.length > 2 ? 0.8 : 1)}px sans-serif`;
