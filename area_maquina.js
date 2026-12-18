@@ -60,7 +60,7 @@
       grupoMaq.add(rg); lista.push({ obj: rg, r });
     };
     function contrabalancada(sp) {
-      // Empilhadeira de 4 rodas no estilo da foto de referência (Toyota série 8): contrapeso e garfos laranja, carroceria,
+      // Empilhadeira de 4 rodas no estilo da foto de referência: contrapeso e garfos laranja, carroceria,
       // mastro e protetor do operador em cinza-grafite, pneus pretos grandes. Aparência ilustrativa.
       const mg = new THREE.Group(), lista = [], W = sp.largura, Wc = W - 0.2;
       const lar = U.mat('#ea5a1b', 0.38, 0.2), gra = U.mat('#3b4146', 0.5, 0.35), gra2 = U.mat('#2a2f33', 0.55, 0.3), pt = U.mat('#14171a', 0.6, 0.25), mt = U.mat('#8f989d', 0.35, 0.7);
@@ -99,13 +99,6 @@
         U.box(0.025, 1.7, 0.025, gra2, 2.24, 0.95, z * 0.45, mg, false);
       });
       [0.35, 1.0, 1.7, 1.98].forEach((y) => U.box(0.1, 0.07, 0.72, gra, 2.12, y, 0, mg));
-      // inscrição vertical "TOYOTA" na coluna do mastro
-      const tc = document.createElement('canvas'); tc.width = 64; tc.height = 320;
-      const tg = tc.getContext('2d'); tg.fillStyle = '#e9edf0'; tg.font = '700 44px Arial'; tg.textAlign = 'center'; tg.textBaseline = 'middle';
-      tg.translate(32, 160); tg.rotate(-Math.PI / 2); tg.fillText('TOYOTA', 0, 0);
-      const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace;
-      const mm = new THREE.MeshBasicMaterial({ map: tt, transparent: true });
-      [-0.3, 0.3].slice(0, 1).forEach((z) => { const t = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.5), mm); t.rotation.y = Math.PI / 2; t.position.set(2.18, 1.35, z); mg.add(t); });
       // carro porta-garfos: placa preta, grade de encosto e garfos laranja
       U.box(0.07, 0.5, 0.76, gra2, 2.22, 0.38, 0, mg);
       U.box(0.05, 1.0, 0.8, pt, 2.3, 0.95, 0, mg);
@@ -115,13 +108,6 @@
         U.box(0.06, 0.56, 0.14, lar, 2.34, 0.35, z, mg);                              // haste do garfo
         U.box(1.0, 0.05, 0.14, lar, 2.82, 0.05, z, mg);                               // lâmina
       });
-      // emblema no contrapeso e plaquinha lateral (ilustrativos)
-      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 170;
-      const cx = cv.getContext('2d'); cx.strokeStyle = '#ffffff'; cx.lineWidth = 13;
-      [[128, 85, 118, 78], [128, 98, 76, 37], [128, 68, 34, 65]].forEach(([x, y, rx, ry]) => { cx.beginPath(); cx.ellipse(x, y, rx, ry, 0, 0, 7); cx.stroke(); });
-      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
-      const dm = new THREE.MeshBasicMaterial({ map: tx, transparent: true });
-      const dt = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.2), dm); dt.rotation.y = -Math.PI / 2; dt.position.set(-0.025, 0.75, 0); mg.add(dt);
       // rodas: pneus grandes pretos com aro cinza; dianteiras maiores
       [-1, 1].forEach((s) => {
         U.box(0.7, 0.05, 0.26, gra2, sp.eixo_dianteiro, 0.66, s * (W / 2 - 0.12), mg);   // paralama
