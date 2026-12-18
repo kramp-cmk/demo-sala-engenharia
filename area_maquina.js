@@ -60,30 +60,55 @@
       grupoMaq.add(rg); lista.push({ obj: rg, r });
     };
     function contrabalancada(sp) {
-      const mg = new THREE.Group(), lista = [], W = sp.largura, am = U.mat('#e0a81a', 0.5, 0.15);
-      U.box(0.72, 0.78, W - 0.04, am, 0.36, 0.56, 0, mg);                          // contrapeso e traseira
-      U.box(0.72, 0.1, W - 0.04, preto, 0.36, 0.2, 0, mg);                         // para-choque traseiro
-      U.box(1.45, 0.34, W - 0.18, am, 1.45, 0.4, 0, mg);                           // chassi
-      U.box(0.8, 0.28, W - 0.22, am, 1.05, 0.76, 0, mg);                           // capô da bateria
-      U.box(0.42, 0.09, 0.42, preto, 0.95, 0.94, 0, mg);                           // assento
-      U.box(0.08, 0.42, 0.42, preto, 0.76, 1.12, 0, mg);
-      U.box(0.3, 0.62, W - 0.3, am, 1.75, 0.82, 0, mg);                            // painel frontal
-      const vol = U.cil(0.13, 0.025, preto, 1.5, 1.38, 0, mg, 'y', 16); vol.rotation.z = -0.5;
-      U.barra([1.62, 1.1, 0], [1.5, 1.37, 0], 0.02, preto, mg);
-      [0.75, 1.75].forEach((x) => [-1, 1].forEach((s) => U.box(0.05, 1.3, 0.05, preto, x, 1.45, s * (W / 2 - 0.1), mg)));
-      U.box(1.2, 0.05, W - 0.1, preto, 1.25, 2.1, 0, mg);                          // teto do protetor
-      for (let i = 0; i < 5; i++) U.box(1.2, 0.02, 0.02, escuro, 1.25, 2.075, -0.4 + i * 0.2, mg, false);
-      U.cil(0.045, 0.09, U.emissivo('#ff9d1c', 1.6), 1.0, 2.17, 0, mg, 'y', 12);   // giroflex
-      [-0.3, 0.3].forEach((z) => { U.box(0.08, 1.95, 0.08, escuro, 2.12, 0.975, z, mg); });          // mastro
-      U.box(0.06, 0.08, 0.7, escuro, 2.12, 1.93, 0, mg); U.box(0.06, 0.08, 0.7, escuro, 2.12, 1.0, 0, mg);
-      U.box(0.07, 0.55, 0.72, preto, 2.2, 0.4, 0, mg);                             // carro
-      U.box(0.05, 0.9, 0.72, escuro, 2.18, 0.85, 0, mg);                           // encosto da carga
-      for (let i = 0; i < 4; i++) U.box(0.052, 0.02, 0.72, preto, 2.18, 0.5 + i * 0.22, 0, mg, false);
-      [-0.28, 0.28].forEach((z) => {
-        U.box(1.05, 0.04, 0.12, U.mat('#2a2f32', 0.5, 0.5), 2.62, 0.03, z, mg);
-        U.box(0.05, 0.5, 0.12, U.mat('#2a2f32', 0.5, 0.5), 2.2, 0.27, z, mg);
+      // Empilhadeira elétrica de 4 rodas no estilo das Toyota: carroceria laranja de perfil arredondado, protetor preto,
+      // mastro preto e garfos. Só a forma e a cor, sem logo nem nome de marca.
+      const mg = new THREE.Group(), lista = [], W = sp.largura;
+      const lar = U.mat('#ee5a14', 0.42, 0.25), lar2 = U.mat('#c94610', 0.5, 0.2), pt = U.mat('#16191b', 0.6, 0.3), cz = U.mat('#2c3236', 0.55, 0.35);
+      const perfil = (pts, prof, mat, z0) => {
+        const sh = new THREE.Shape();
+        pts.forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y)));
+        sh.closePath();
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: prof, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }), mat);
+        m.position.z = z0; m.castShadow = m.receiveShadow = true; mg.add(m); return m;
+      };
+      // carroceria: contrapeso alto e arredondado atrás, tampa da bateria, piso baixo e painel na frente
+      perfil([[0.02, 0.2], [0.02, 0.84], [0.08, 0.98], [0.2, 1.04], [0.62, 1.04], [0.74, 0.7], [1.45, 0.7], [1.54, 0.46], [1.74, 0.46], [1.8, 0.88], [1.9, 1.06], [2.04, 1.08], [2.08, 0.9], [2.08, 0.2]],
+        W - 0.24, lar, -(W - 0.24) / 2);
+      U.box(0.55, 0.16, W - 0.1, pt, 0.34, 0.18, 0, mg);                          // para-choque traseiro
+      U.box(0.6, 0.05, W - 0.16, lar2, 0.36, 1.07, 0, mg);                         // topo do contrapeso (detalhe)
+      U.box(0.5, 0.02, 0.5, cz, 1.0, 0.725, 0, mg);                                // base do assento
+      U.box(0.5, 0.1, 0.46, pt, 1.0, 0.78, 0, mg);                                 // assento
+      const enc = U.box(0.1, 0.5, 0.46, pt, 0.72, 1.06, 0, mg); enc.rotation.z = 0.16;   // encosto
+      U.box(0.5, 0.04, 0.3, cz, 1.6, 0.5, 0, mg);                                  // pedais
+      const col = U.box(0.07, 0.5, 0.07, pt, 1.72, 1.1, 0, mg); col.rotation.z = -0.5;  // coluna de direção
+      const vol = U.cil(0.12, 0.025, pt, 1.62, 1.36, 0, mg, 'y', 18); vol.rotation.z = -0.5;
+      U.cil(0.025, 0.12, U.mat('#9aa3a8', 0.4, 0.7), 1.62, 1.36, 0.0, mg, 'y', 8);
+      [-0.22, 0.22].forEach((z) => U.box(0.03, 0.1, 0.14, U.emissivo('#fff6d8', 1.4), 2.09, 0.95, z, mg, false));   // faróis
+      // protetor do operador (preto) com teto de barras
+      [[0.45, -1], [0.45, 1], [1.82, -1], [1.82, 1]].forEach(([x, sg], i) => {
+        const h = i < 2 ? 1.5 : 1.22;
+        const poste = U.box(0.05, h, 0.05, pt, x, (i < 2 ? 1.0 : 0.95) + h / 2 - 0.2, sg * (W / 2 - 0.1), mg);
+        if (i >= 2) poste.rotation.z = 0.02;
       });
-      [-1, 1].forEach((s) => { rodas(mg, lista, 0.27, 0.2, sp.eixo_dianteiro, s * (W / 2 - 0.1)); rodas(mg, lista, 0.2, 0.17, sp.eixo_traseiro, s * (W / 2 - 0.12)); });
+      U.box(1.5, 0.05, W - 0.08, pt, 1.14, 2.07, 0, mg);                           // moldura do teto
+      for (let i = 0; i < 7; i++) U.box(1.5, 0.02, 0.025, cz, 1.14, 2.095, -0.45 + i * 0.15, mg, false);
+      U.cil(0.045, 0.09, U.emissivo('#ff9d1c', 1.8), 0.62, 2.15, 0, mg, 'y', 12);    // giroflex
+      // mastro de dois estágios, carro e garfos
+      [-0.29, 0.29].forEach((z) => { U.box(0.09, 1.95, 0.09, pt, 2.2, 0.975, z, mg); U.box(0.05, 1.7, 0.05, cz, 2.27, 0.95, z * 0.8, mg); });
+      U.box(0.1, 0.09, 0.72, pt, 2.2, 1.95, 0, mg); U.box(0.1, 0.09, 0.72, pt, 2.2, 1.0, 0, mg);
+      U.box(0.07, 0.55, 0.72, cz, 2.34, 0.4, 0, mg);                               // carro
+      U.box(0.05, 0.95, 0.72, pt, 2.31, 0.88, 0, mg);                              // encosto da carga
+      for (let i = 0; i < 4; i++) U.box(0.052, 0.02, 0.72, cz, 2.31, 0.5 + i * 0.22, 0, mg, false);
+      [-0.28, 0.28].forEach((z) => {
+        U.box(1.0, 0.045, 0.12, cz, 2.8, 0.05, z, mg);                              // garfos
+        U.box(0.05, 0.5, 0.12, cz, 2.36, 0.28, z, mg);
+      });
+      // paralamas das rodas e rodas (dianteiras maiores)
+      [-1, 1].forEach((s) => {
+        U.box(0.62, 0.05, 0.22, pt, sp.eixo_dianteiro, 0.56, s * (W / 2 - 0.12), mg);
+        rodas(mg, lista, 0.27, 0.2, sp.eixo_dianteiro, s * (W / 2 - 0.1));
+        rodas(mg, lista, 0.2, 0.17, sp.eixo_traseiro, s * (W / 2 - 0.12));
+      });
       return { grupo: mg, rodas: lista, spec: sp };
     }
     function retratil(sp) {
