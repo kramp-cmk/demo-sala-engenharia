@@ -1,103 +1,53 @@
-/* Rampa de manutenção com plataforma (chapa xadrez, faixas zebradas, guarda-corpo com rodapé, batentes e calços)
- * e os modelos simples da empilhadeira contrabalançada e da retrátil, com a função de colocar a máquina na rampa.
- * Máquinas: origem na traseira, frente em +x (para o fim da plataforma), y = 0 no contato das rodas.
+/* Área livre para máquina no meio da sala: marcação no piso com a medida de uma empilhadeira (faixa amarela,
+ * preenchimento translúcido, folga tracejada e texto no chão) e os modelos simples da empilhadeira contrabalançada
+ * e da retrátil, que entram pelo portão e estacionam na marca.
+ * Máquinas: origem na traseira, frente em +x (para o interior da sala), y = 0 no contato das rodas.
  */
 (function () {
   'use strict';
   function criar(THREE, U, D) {
-    const R = D.rampa, g = new THREE.Group();
-    const x0 = R.x0, z0 = R.z0, w = R.largura_externa, pf = R.plataforma, xEnd = pf.x0 + pf.comprimento;
-    const zc = z0 + w / 2;
-    const amarelo = U.mat('#e3b01b', 0.5, 0.1);
+    const A = D.area_maquina, g = new THREE.Group();
+    const zc = A.eixo_z, f = A.folga;
+    const amarelo = U.mat('#e6b31e', 0.65, 0);
 
-    function hAt(x) {
-      if (x <= x0) return 0;
-      for (const t of R.trechos) if (x <= t.x1) return t.h0 + (t.h1 - t.h0) * ((x - t.x0) / (t.x1 - t.x0));
-      return R.altura;
+    // ---------- marcação no piso ----------
+    const marca = new THREE.Group();
+    const plano = (w, d, mat, x, z, y) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+      m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; marca.add(m); return m;
+    };
+    const mFill = new THREE.MeshBasicMaterial({ color: '#f2c31b', transparent: true, opacity: 0.16, depthWrite: false });
+    plano(A.comprimento, A.largura, mFill, A.x0 + A.comprimento / 2, zc, 0.006);
+    const e = 0.1;  // espessura da faixa
+    plano(A.comprimento + e, e, amarelo, A.x0 + A.comprimento / 2, A.z0 - e / 2, 0.008);
+    plano(A.comprimento + e, e, amarelo, A.x0 + A.comprimento / 2, A.z0 + A.largura + e / 2, 0.008);
+    plano(e, A.largura, amarelo, A.x0 - e / 2, zc, 0.008);
+    plano(e, A.largura, amarelo, A.x0 + A.comprimento + e / 2, zc, 0.008);
+    // folga de 0,50 m: traço tracejado em volta
+    const tr = 0.3, vz = 0.2, e2 = 0.05, xa = A.x0 - f, xb = A.x0 + A.comprimento + f, za = A.z0 - f, zb = A.z0 + A.largura + f;
+    for (let x = xa; x < xb - 0.01; x += tr + vz) {
+      const w = Math.min(tr, xb - x);
+      plano(w, e2, amarelo, x + w / 2, za, 0.007); plano(w, e2, amarelo, x + w / 2, zb, 0.007);
     }
-
-    // ---------- texturas ----------
-    const zebra = U.tex(128, 128, (c, cw, ch) => {
-      c.fillStyle = '#e8b81c'; c.fillRect(0, 0, cw, ch); c.fillStyle = '#16191a';
-      for (let i = -4; i < 8; i++) { c.beginPath(); c.moveTo(i * 32, ch); c.lineTo(i * 32 + 16, ch); c.lineTo(i * 32 + 16 + ch, 0); c.lineTo(i * 32 + ch, 0); c.closePath(); c.fill(); }
-    }, { repetir: [1, 1] });
-    zebra.wrapS = zebra.wrapT = THREE.RepeatWrapping;
-    const xadrez = U.tex(128, 128, (c, cw, ch) => {
-      c.fillStyle = '#5c6368'; c.fillRect(0, 0, cw, ch);
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-        c.save(); c.translate(i * 32 + 16, j * 32 + 16); c.rotate(((i + j) % 2 ? 1 : -1) * Math.PI / 4);
-        c.fillStyle = '#2f3437'; c.fillRect(-10, -2, 22, 6); c.fillStyle = '#a9b0b4'; c.fillRect(-11, -4, 22, 6); c.restore();
-      }
-    });
-    xadrez.wrapS = xadrez.wrapT = THREE.RepeatWrapping;
-    const matXadrez = new THREE.MeshStandardMaterial({ map: xadrez, roughness: 0.45, metalness: 0.6 });
-    const matZebra = new THREE.MeshStandardMaterial({ map: zebra, roughness: 0.6 });
-
-    // ---------- corpo (perfil extrudado) + superfícies de chapa xadrez ----------
-    const corpo = new THREE.Group();
-    const sh = new THREE.Shape();
-    sh.moveTo(x0, 0);
-    R.trechos.forEach((t) => sh.lineTo(t.x1, t.h1));
-    sh.lineTo(xEnd, R.altura); sh.lineTo(xEnd, 0); sh.closePath();
-    const eg = new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: false });
-    eg.translate(0, 0, z0);
-    const mc = new THREE.Mesh(eg, matZebra);
-    mc.castShadow = mc.receiveShadow = true;
-    corpo.add(mc);
-    const secoes = R.trechos.map((t) => [t.x0, t.h0, t.x1, t.h1]).concat([[pf.x0, R.altura, xEnd, R.altura]]);
-    secoes.forEach(([xa, ha, xb, hb]) => {
-      const d = Math.hypot(xb - xa, hb - ha), e = 0.002;
-      const pos = new Float32Array([xa, ha + e, z0, xb, hb + e, z0, xb, hb + e, z0 + w, xa, ha + e, z0 + w]);
-      const uv = new Float32Array([0, 0, d / 0.5, 0, d / 0.5, w / 0.5, 0, w / 0.5]);
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      geo.setIndex([0, 3, 2, 0, 2, 1]);
-      geo.computeVertexNormals();
-      const m = new THREE.Mesh(geo, matXadrez);
-      m.receiveShadow = true;
-      corpo.add(m);
-    });
-    // rodapés zebrados no chão em volta da base
-    U.registrar(R.id, corpo);
-    g.add(corpo);
-
-    // ---------- guarda-corpo com rodapé ----------
-    const gc = R.guarda_corpo, guarda = new THREE.Group();
-    const xs = [x0, 3.3, 4.5, 5.7, 7.0, 7.6, 9.0, 10.2, xEnd];
-    const zl = [z0 + 0.04, z0 + w - 0.04];
-    zl.forEach((z) => {
-      xs.forEach((x) => U.cil(0.025, gc.altura, amarelo, x, hAt(x) + gc.altura / 2, z, guarda, 'y', 10));
-      for (let i = 0; i < xs.length - 1; i++) {
-        const a = xs[i], b = xs[i + 1], ha = hAt(a), hb = hAt(b);
-        U.barra([a, ha + gc.altura, z], [b, hb + gc.altura, z], 0.022, amarelo, guarda);
-        if (gc.travessas_intermediarias) U.barra([a, ha + gc.altura / 2, z], [b, hb + gc.altura / 2, z], 0.018, amarelo, guarda);
-        const len = Math.hypot(b - a, hb - ha);
-        const rb = U.box(len, gc.rodape_altura, 0.02, matZebra, (a + b) / 2, (ha + hb) / 2 + gc.rodape_altura / 2, z, guarda);
-        rb.rotation.z = Math.atan2(hb - ha, b - a);
-      }
-    });
-    if (gc.lados.includes('fundo')) {
-      [gc.altura, gc.altura / 2].forEach((dy) => U.barra([xEnd, R.altura + dy, zl[0]], [xEnd, R.altura + dy, zl[1]], 0.02, amarelo, guarda));
-      U.box(0.02, gc.rodape_altura, zl[1] - zl[0], matZebra, xEnd, R.altura + gc.rodape_altura / 2, zc, guarda);
+    for (let z = za; z < zb - 0.01; z += tr + vz) {
+      const w = Math.min(tr, zb - z);
+      plano(e2, w, amarelo, xa, z + w / 2, 0.007); plano(e2, w, amarelo, xb, z + w / 2, 0.007);
     }
-    U.registrar('GUARDA', guarda);
-    g.add(guarda);
-
-    // ---------- batentes de roda e calços ----------
-    const bt = R.batente, batente = new THREE.Group();
-    bt.z_centros.forEach((z) => U.box(bt.profundidade, bt.altura, bt.largura, matZebra, bt.x0 + bt.profundidade / 2, R.altura + bt.altura / 2, z, batente));
-    U.registrar('BATENTE', batente);
-    g.add(batente);
-    const calcos = new THREE.Group();
-    const cs = R.calcos, ws = new THREE.Shape();
-    ws.moveTo(0, 0); ws.lineTo(cs.comprimento, 0); ws.lineTo(cs.comprimento, cs.altura); ws.closePath();
-    [-0.4, 0.4].forEach((dz) => {
-      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(ws, { depth: 0.14, bevelEnabled: false }), U.mat('#c8261f', 0.6, 0));
-      m.position.set(0, R.altura, zc + dz - 0.07); m.castShadow = true; calcos.add(m);
+    // texto no chão, lido de quem entra pelo portão (de oeste para leste)
+    const med = (v) => v.toFixed(2).replace('.', ',');
+    const tx = U.tex(1024, 256, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = '#e6b31e'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '800 74px "Barlow Condensed", Arial, sans-serif'; c.fillText('ÁREA PARA MÁQUINA', w / 2, h * 0.36);
+      c.font = '700 60px "Barlow Condensed", Arial, sans-serif'; c.fillText(med(A.comprimento) + ' × ' + med(A.largura) + ' m · empilhadeira', w / 2, h * 0.7);
     });
-    U.registrar('CALCOS', calcos);
-    g.add(calcos);
+    const tm = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false });
+    const texto = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.65), tm);
+    texto.rotation.x = -Math.PI / 2; texto.position.set(A.x0 + A.comprimento / 2, 0.01, zc); texto.scale.set(1, 1, 1);
+    marca.add(texto);
+    // cantos em L (fica claro que é a medida da máquina)
+    U.registrar(A.id, marca);
+    g.add(marca);
 
     // ---------- máquinas ----------
     const preto = U.mat('#1b1e20', 0.8, 0.1), cinza = U.mat('#6c757b', 0.5, 0.4), escuro = U.mat('#3a4147', 0.55, 0.35);
@@ -196,27 +146,16 @@
       m.grupo.visible = false;
       U.registrar(sp.id, m.grupo);
       g.add(m.grupo);
-      const b = bt;
-      const contato = sp.raio_roda_dianteira <= b.altura ? sp.raio_roda_dianteira
-        : Math.sqrt(sp.raio_roda_dianteira ** 2 - (sp.raio_roda_dianteira - b.altura) ** 2);
-      m.traseiraSubida = b.x0 - contato - sp.eixo_dianteiro - 0.02;       // roda dianteira encosta no batente
-      m.traseiraChao = Math.max(0.05, 1.85 - sp.eixo_dianteiro);          // espera no chão, antes da rampa
+      m.traseiraParada = A.x0 + (A.comprimento - sp.comprimento_total) / 2;   // centrada na marca
+      m.traseiraFora = -sp.comprimento_total - 0.6;                          // fora da sala, antes do portão
       maquinas[sp.id] = m;
     });
-    // põe a máquina com a traseira em rearX, acompanhando a inclinação do perfil
+    // põe a máquina com a traseira em rearX, no eixo do portão
     function colocar(m, rearX) {
-      const sp = m.spec, xr = rearX + sp.eixo_traseiro, xf = rearX + sp.eixo_dianteiro;
-      const hr = hAt(xr), hf = hAt(xf), th = Math.atan2(hf - hr, xf - xr);
-      m.grupo.position.set(xr - sp.eixo_traseiro * Math.cos(th), hr - sp.eixo_traseiro * Math.sin(th), D.sala.portao.centro);
-      m.grupo.rotation.z = th;
-      return th;
+      m.grupo.position.set(rearX, 0, zc);
+      m.grupo.rotation.z = 0;
     }
-    // coloca o calço atrás da roda traseira da máquina estacionada
-    function ajustarCalcos(m) {
-      const xa = m.traseiraSubida + m.spec.eixo_traseiro;
-      calcos.position.x = xa - 0.22 - R.calcos.comprimento;
-    }
-    return { grupo: g, hAt, maquinas, colocar, ajustarCalcos, calcos, xEnd };
+    return { grupo: g, maquinas, colocar, marca };
   }
-  window.SalaRampa = { criar };
+  window.SalaArea = { criar };
 })();

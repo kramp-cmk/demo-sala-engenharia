@@ -7,7 +7,7 @@
   function criar(THREE, U, D) {
     const S = D.sala, X = S.largura_x, Z = S.profundidade_z, H = S.pe_direito, T = S.espessura_parede;
     const g = new THREE.Group();
-    const g_ = S.portao, pp = S.porta_pessoas;
+    const g_ = S.portao;
 
     // ---------- piso e entorno ----------
     const rnd = (a, b) => a + Math.random() * (b - a);
@@ -38,8 +38,6 @@
     const B = D.bancadas.filter((b) => b.lado === 'A')[0].posicao_3d, Bx1 = D.bancadas.filter((b) => b.lado === 'A').slice(-1)[0].posicao_3d.x1;
     faixa(B.x0, B.profundidade + 0.9, Bx1, B.profundidade + 0.9 + 0.1);          // faixa de trabalho, lado A
     faixa(B.x0, Z - B.profundidade - 0.9 - 0.1, Bx1, Z - B.profundidade - 0.9);   // faixa de trabalho, lado B
-    const R = D.rampa, rz0 = R.z0 - 0.3, rz1 = R.z0 + R.largura_externa + 0.3, rx0 = R.x0 - 0.3, rx1 = R.plataforma.x0 + R.plataforma.comprimento + 0.3;
-    faixa(rx0, rz0, rx1, rz0 + 0.1); faixa(rx0, rz1 - 0.1, rx1, rz1); faixa(rx1 - 0.1, rz0, rx1, rz1); // centro da rampa demarcado
     for (let k = 0; k < 3; k++) {                                                   // chevrons de entrada alinhados ao portão
       const cx = 0.55 + k * 0.45, zc = g_.centro;
       const ch = new THREE.Shape(); ch.moveTo(0, 0); ch.lineTo(0.28, 0.3); ch.lineTo(0.28, 0.5); ch.lineTo(0, 0.2); ch.lineTo(-0.28, 0.5); ch.lineTo(-0.28, 0.3); ch.closePath();
@@ -60,11 +58,8 @@
     parede('teto', '#e4e8e6');
     const xL = X + 2 * T;
     peca('norte', xL, H, T, X / 2, H / 2, -T / 2);
-    // sul, com o vão da porta de pessoas
-    const px0 = pp.x0, px1 = pp.x0 + pp.largura;
-    peca('sul', px0 + T, H, T, (-T + px0) / 2, H / 2, Z + T / 2);
-    peca('sul', X + T - px1, H, T, (px1 + X + T) / 2, H / 2, Z + T / 2);
-    peca('sul', pp.largura, H - pp.altura, T, (px0 + px1) / 2, pp.altura + (H - pp.altura) / 2, Z + T / 2);
+    // sul (parede inteira)
+    peca('sul', xL, H, T, X / 2, H / 2, Z + T / 2);
     // leste
     peca('leste', T, H, Z, X + T / 2, H / 2, Z / 2);
     // oeste, com o vão do portão
@@ -133,18 +128,7 @@
     };
     gate.set(0);
 
-    // ---------- porta de pessoas ----------
-    const porta = { prog: 0, pivo: new THREE.Group() };
-    porta.pivo.position.set(px0, 0, Z + T / 2);
-    const folha = new THREE.Group();
-    U.box(pp.largura - 0.04, pp.altura - 0.04, 0.05, U.mat('#3f4c56', 0.5, 0.3), pp.largura / 2, pp.altura / 2, 0, folha);
-    U.box(0.38, 0.9, 0.06, U.mat('#9ec6e0', 0.08, 0.1, { transparent: true, opacity: 0.55 }), pp.largura / 2, pp.altura * 0.68, 0, folha, false);
-    U.box(0.025, 0.025, 0.2, U.mat('#c8ccd0', 0.3, 0.8), pp.largura - 0.1, 1.0, 0, folha);
-    porta.pivo.add(folha);
-    U.registrar(pp.id, porta.pivo);
-    g.add(porta.pivo);
-    U.box(pp.largura + 0.1, 0.05, T + 0.02, U.mat('#8a9399', 0.5, 0.4), (px0 + px1) / 2, pp.altura + 0.025, Z + T / 2, g);
-    porta.set = function (p) { porta.prog = p; porta.pivo.rotation.y = -(p * p * (3 - 2 * p)) * 1.75; };
+    const porta = { prog: 0, set() {} };   // sem porta de pessoas nesta versão
 
     // ---------- ar-condicionado ----------
     const branco = U.mat('#eef0ef', 0.45, 0), cinza = U.mat('#9fa7ab', 0.5, 0.3), cobre = U.mat('#b87333', 0.35, 0.8);
@@ -217,7 +201,7 @@
         c.fillStyle = bg; c.fillRect(0, 0, cw, ch);
         c.strokeStyle = fg; c.lineWidth = 8; c.strokeRect(10, 10, cw - 20, ch - 20);
         c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle';
-        const linhas = p.id === 'PL-CAP' ? ['CAPACIDADE MÁX.', '5.000 kg', 'INCLINAÇÃO 12%', 'PROPOSTA · VALIDAR'] : p.texto.split(' ');
+        const linhas = p.texto.split(' ');
         const tam = p.id === 'PL-SAIDA' ? 70 : p.id === 'PL-CAP' ? 56 : 68;
         linhas.forEach((ln, i) => {
           c.font = `800 ${p.id === 'PL-CAP' && i === 1 ? 92 : tam * (linhas.length > 2 ? 0.8 : 1)}px sans-serif`;
