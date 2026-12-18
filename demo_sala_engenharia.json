@@ -5,29 +5,9 @@
   "proposta_ficticia": true,
   "data": "2026-12-17",
   "unidade": "metros",
-  "observacao_seguranca": "Proposta visual fictícia. Rampa, guarda-corpo, capacidade, inclinação e medidas das máquinas são valores assumidos e precisam ser validados pela engenharia e pela segurança do trabalho (NR-11 e NR-12) antes de construir.",
+  "observacao_seguranca": "Proposta visual fictícia. A área para máquina, a circulação e as medidas das máquinas são valores assumidos e precisam ser validados pela engenharia e pela segurança do trabalho (NR-11 e NR-12) antes de construir.",
   "eixos": "x = leste, z = sul, y = altura; origem no canto noroeste, por dentro",
-  "referencias_bancada": "bancada técnica modular: colunas perfuradas, tampo branco, prateleiras, gavetinhas pretas, painel perfurado com monitor, régua de tomadas, gaveteiro com chave, suporte de teclado e CPU no chão (sem marca)",
-  "alternativas_manutencao": [
-   {
-    "nome": "Rampa (proposta)",
-    "sala": "12,5 × 8 m",
-    "acesso_inferior": "limitado",
-    "obs": "obra simples; ocupa 9,3 m de comprimento"
-   },
-   {
-    "nome": "Fosso de inspeção",
-    "sala": "10 × 8 m serve",
-    "acesso_inferior": "ótimo",
-    "obs": "escavação na laje, drenagem, ventilação; avaliar NR-33"
-   },
-   {
-    "nome": "Elevador (tesoura ou 4 colunas, 5 t)",
-    "sala": "10 × 8 m serve",
-    "acesso_inferior": "total",
-    "obs": "custo maior, ancoragem, laudo NR-12"
-   }
-  ]
+  "referencias_bancada": "bancada técnica modular: colunas perfuradas, tampo branco, prateleiras, gavetinhas pretas, painel perfurado com monitor, régua de tomadas, gaveteiro com chave, suporte de teclado e CPU no chão (sem marca)"
  },
  "sala": {
   "largura_x": 12.5,
@@ -70,7 +50,7 @@
    "tipo": "seccional",
    "paineis": 5,
    "folga_lateral_min": 0.5,
-   "funcao": "Entrada das empilhadeiras na sala. Abre subindo e recolhendo sob o forro; alinhado com a rampa.",
+   "funcao": "Entrada das empilhadeiras na sala. Abre subindo e recolhendo sob o forro; alinhado com a área marcada para a máquina.",
    "medidas": [
     [
      "Largura × altura",
@@ -82,7 +62,7 @@
     ],
     [
      "Parede",
-     "oeste, centrado na rampa"
+     "oeste, alinhado com a área da máquina"
     ],
     [
      "Folga sobre a maior máquina",
@@ -363,7 +343,7 @@
     "y": 1.7,
     "parede": "norte",
     "cor": "azul",
-    "funcao": "Lembra óculos, luvas e calçado de segurança na área da rampa e bancadas.",
+    "funcao": "Lembra óculos, luvas e calçado de segurança na sala, perto das bancadas e das máquinas.",
     "medidas": [
      [
       "Medidas",
@@ -371,29 +351,6 @@
      ]
     ],
     "busca": "placa epi obrigatorio equipamento protecao sinalizacao"
-   },
-   {
-    "id": "PL-CAP",
-    "nome": "Placa de capacidade da rampa",
-    "texto": "CAPACIDADE 5.000 kg · INCLINAÇÃO 12%",
-    "x": 12.38,
-    "z": 4.0,
-    "y": 1.5,
-    "parede": "leste",
-    "cor": "amarelo",
-    "funcao": "Informa a carga máxima e a inclinação da rampa. Valores propostos, a validar.",
-    "medidas": [
-     [
-      "Medidas",
-      "0,80 × 0,50 m"
-     ],
-     [
-      "Capacidade",
-      "5.000 kg"
-     ]
-    ],
-    "nota": "Capacidade proposta; validar antes de construir (NR-11 e NR-12).",
-    "busca": "placa capacidade rampa carga maxima kg inclinacao"
    }
   ],
   "luminarias": {
@@ -1396,192 +1353,47 @@
    "equipamentos": []
   }
  ],
- "rampa": {
-  "id": "RAMPA",
-  "nome": "Rampa e plataforma de manutenção",
-  "funcao": "Eleva a empilhadeira 0,50 m para o técnico trabalhar em volta e sob a máquina, em pé.",
-  "x0": 2.7,
-  "z0": 2.8,
-  "largura_externa": 2.4,
-  "largura_util": 2.2,
-  "altura": 0.5,
-  "comprimento_total": 4.9,
-  "trechos": [
-   {
-    "nome": "transição de entrada",
-    "x0": 2.7,
-    "x1": 3.3,
-    "h0": 0.0,
-    "h1": 0.03,
-    "inclinacao": 0.05
-   },
-   {
-    "nome": "trecho principal",
-    "x0": 3.3,
-    "x1": 7.0,
-    "h0": 0.03,
-    "h1": 0.47,
-    "inclinacao": 0.119
-   },
-   {
-    "nome": "transição de topo",
-    "x0": 7.0,
-    "x1": 7.6,
-    "h0": 0.47,
-    "h1": 0.5,
-    "inclinacao": 0.05
-   }
-  ],
-  "inclinacao_max_definida": 0.12,
-  "inclinacao_transicao_max": 0.05,
-  "plataforma": {
-   "x0": 7.6,
-   "comprimento": 3.7,
-   "largura": 2.4,
-   "altura": 0.5
-  },
-  "capacidade_kg": 5000,
-  "margem_sobre_maior_maquina": 1.5,
-  "piso": "chapa xadrez antiderrapante",
-  "faixas": "zebradas amarelo/preto nas laterais",
-  "guarda_corpo": {
-   "altura": 1.1,
-   "travessas_intermediarias": 1,
-   "rodape_altura": 0.2,
-   "lados": [
-    "norte",
-    "sul",
-    "fundo"
-   ],
-   "cor": "amarelo de segurança"
-  },
-  "batente": {
-   "altura": 0.15,
-   "x0": 9.8,
-   "profundidade": 0.15,
-   "z_centros": [
-    3.62,
-    4.38
-   ],
-   "largura": 0.35
-  },
-  "calcos": {
-   "quantidade": 2,
-   "altura": 0.1,
-   "comprimento": 0.25
-  },
-  "espaco_livre_lateral": 2.05,
+ "area_maquina": {
+  "id": "AREA-MAQ",
+  "nome": "Área livre para máquina (marcada no piso)",
+  "funcao": "Espaço no meio da sala, livre, para estacionar uma empilhadeira quando precisar de manutenção. Marcada no piso com a medida de uma empilhadeira; o portão dá acesso direto.",
+  "x0": 4.5,
+  "z0": 3.365,
+  "comprimento": 3.15,
+  "largura": 1.27,
+  "folga": 0.5,
+  "eixo_z": 4.0,
   "medidas": [
    [
-    "Altura da plataforma",
+    "Marca no piso (C × L)",
+    "3,15 m × 1,27 m"
+   ],
+   [
+    "Folga de segurança em volta",
     "0,50 m"
    ],
    [
-    "Comprimento da rampa",
-    "4,90 m"
+    "Área reservada (com folga)",
+    "4,15 m × 2,27 m"
    ],
    [
-    "Inclinação principal",
-    "12% (6,8°)"
+    "Distância até as bancadas",
+    "2,12 m (lado A) e 2,12 m (lado B)"
    ],
    [
-    "Transições",
-    "5% · 0,60 m em cada ponta"
-   ],
-   [
-    "Largura externa / útil",
-    "2,40 m / 2,20 m"
-   ],
-   [
-    "Plataforma",
-    "3,70 × 2,40 × 0,50 m"
-   ],
-   [
-    "Capacidade (placa)",
-    "5.000 kg"
-   ],
-   [
-    "Espaço livre em volta",
-    "≥ 2,05 m até as bancadas, 1,20 m atrás"
+    "Alinhada com",
+    "o portão de máquinas (eixo z = 4,00 m)"
    ]
   ],
-  "nota": "Valores assumidos: rampa, inclinação, guarda-corpo e capacidade precisam ser validados pela engenharia e pela segurança do trabalho (NR-11 e NR-12) antes de construir.",
-  "busca": "rampa plataforma manutencao inclinacao transicao chapa xadrez antiderrapante zebrada",
-  "partes": [
-   {
-    "id": "GUARDA",
-    "nome": "Guarda-corpo com rodapé",
-    "funcao": "Impede a queda lateral da máquina e das pessoas; dois lados da rampa, os dois lados da plataforma e o fundo.",
-    "medidas": [
-     [
-      "Altura do topo",
-      "1,10 m"
-     ],
-     [
-      "Travessa intermediária",
-      "1, a 0,55 m"
-     ],
-     [
-      "Rodapé",
-      "0,20 m"
-     ],
-     [
-      "Cor",
-      "amarelo de segurança"
-     ]
-    ],
-    "nota": "Altura, vãos e carga de cálculo a validar (NR-12 / NBR 14718).",
-    "busca": "guarda corpo guarda-corpo grade corrimao rodape protecao lateral queda"
-   },
-   {
-    "id": "BATENTE",
-    "nome": "Batente de roda",
-    "funcao": "Trava a roda dianteira no fim da plataforma para a máquina não passar do ponto de parada.",
-    "medidas": [
-     [
-      "Altura",
-      "0,15 m"
-     ],
-     [
-      "Posição",
-      "x = 9,80 m (ajustar ao modelo)"
-     ],
-     [
-      "Quantidade",
-      "2, uma por roda"
-     ]
-    ],
-    "nota": "Posição depende do raio e do eixo da máquina real.",
-    "busca": "batente roda trava fim plataforma parada"
-   },
-   {
-    "id": "CALCOS",
-    "nome": "Calços de roda",
-    "funcao": "Travam as rodas traseiras com a máquina parada em cima da plataforma durante o serviço.",
-    "medidas": [
-     [
-      "Altura",
-      "0,10 m"
-     ],
-     [
-      "Comprimento",
-      "0,25 m"
-     ],
-     [
-      "Quantidade",
-      "2"
-     ]
-    ],
-    "busca": "calco calcos cunha roda traseira"
-   }
-  ]
+  "nota": "Marca de piso proposta: a medida cobre a maior das duas máquinas modeladas (3,15 m de comprimento e 1,27 m de largura). Trocar pelas medidas da empilhadeira real e validar com a engenharia e a segurança do trabalho (NR-11 e NR-12).",
+  "busca": "area livre maquina marcacao piso faixa empilhadeira estacionar espaco centro"
  },
  "maquinas": [
   {
    "id": "MAQ-EMP",
    "tipo": "contrabalancada",
    "nome": "Empilhadeira elétrica contrabalançada 1,5 t",
-   "funcao": "Movimenta paletes e componentes pesados; sobe a rampa para manutenção da parte inferior.",
+   "funcao": "Movimenta paletes e componentes pesados; estaciona na área marcada no piso, no meio da sala, para manutenção.",
    "comprimento_face": 2.1,
    "comprimento_total": 3.15,
    "largura": 1.1,
@@ -1636,7 +1448,7 @@
    "id": "MAQ-RET",
    "tipo": "retratil",
    "nome": "Empilhadeira retrátil elétrica 1,6 t",
-   "funcao": "Opera em corredores estreitos e em altura; tem rodas pequenas e pouco vão livre, por isso a rampa tem transições.",
+   "funcao": "Opera em corredores estreitos e em altura; tem rodas pequenas e pouco vão livre do chão.",
    "comprimento_face": 1.95,
    "comprimento_total": 3.0,
    "largura": 1.27,
@@ -1684,7 +1496,7 @@
      "1.600 kg"
     ]
    ],
-   "nota": "Modelo genérico assumido, sem marca. O vão livre de 6 cm é o ponto crítico da rampa.",
+   "nota": "Modelo genérico assumido, sem marca. Trocar pelos dados do equipamento real.",
    "busca": "empilhadeira retratil eletrica reach truck garfo maquina corredor estreito"
   }
  ]
